@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>IPC Latency Analysis</title>
+  <style>
+    .chart-row {
+      display: flex;
+      margin-bottom: 20px;
+    }
+    .chart-container {
+      flex: 1;
+      margin: 10px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    .chart-title {
+      text-align: center;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+    img {
+      width: 100%;
+      height: auto;
+    }
+    .scenario-selector {
+      margin: 20px 0;
+      padding: 10px;
+      background: #f5f5f5;
+    }
+    .pass {
+      color: green;
+    }
+    .fail {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <h1>IPC Latency Analysis</h1>
+  <p>Generated: {{ timestamp }}</p>
+
+  <div class="scenario-selector">
+    <h2>Test Scenario: {{ scenario.name }}</h2>
+    <p>Duration: {{ scenario.duration }} seconds</p>
+    <p>Configuration: {{ scenario.config }}</p>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-container">
+      <div class="chart-title">Latency Distribution</div>
+      <img src="{{ latency_dist_chart }}" alt="Latency Distribution">
+    </div>
+    <div class="chart-container">
+      <div class="chart-title">Latency Over Time</div>
+      <img src="{{ latency_trend_chart }}" alt="Latency Trend">
+    </div>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-container">
+      <div class="chart-title">CPU Utilization</div>
+      <img src="{{ cpu_chart }}" alt="CPU Usage">
+    </div>
+    <div class="chart-container">
+      <div class="chart-title">Interrupt Rates</div>
+      <img src="{{ interrupts_chart }}" alt="Interrupts">
+    </div>
+  </div>
+
+  <div class="metric-summary">
+    <h2>Key Metrics</h2>
+    <table>
+      <tr>
+        <th>Metric</th>
+        <th>Value</th>
+        <th>Threshold</th>
+        <th>Status</th>
+      </tr>
+      <tr>
+        <td>P99 Latency</td>
+        <td>{{ metrics.latency_p99 }} μs</td>
+        <td>{{ thresholds.latency_p99 }} μs</td>
+        <td class="{{ 'pass' if metrics.latency_p99 <= thresholds.latency_p99 else 'fail' }}">
+          {{ 'PASS' if metrics.latency_p99 <= thresholds.latency_p99 else 'FAIL' }}
+        </td>
+      </tr>
+      <tr>
+        <td>Max Latency</td>
+        <td>{{ metrics.latency_max }} μs</td>
+        <td>{{ thresholds.latency_max }} μs</td>
+        <td class="{{ 'pass' if metrics.latency_max <= thresholds.latency_max else 'fail' }}">
+          {{ 'PASS' if metrics.latency_max <= thresholds.latency_max else 'FAIL' }}
+        </td>
+      </tr>
+      <tr>
+        <td>IPI Rate</td>
+        <td>{{ metrics.ipi_rate }} /s</td>
+        <td>{{ thresholds.ipi_rate }} /s</td>
+        <td class="{{ 'pass' if metrics.ipi_rate <= thresholds.ipi_rate else 'fail' }}">
+          {{ 'PASS' if metrics.ipi_rate <= thresholds.ipi_rate else 'FAIL' }}
+        </td>
+      </tr>
+    </table>
+  </div>
+</body>
+</html>

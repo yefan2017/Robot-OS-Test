@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>IPC Performance Report</title>
+  <style>
+    .metric-card {
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      padding: 15px;
+      margin: 10px;
+      background: #f9f9f9;
+    }
+    .chart-container {
+      width: 100%;
+      height: 400px;
+    }
+    .scenario-summary {
+      margin-top: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+  <h1>IPC Performance Test Report</h1>
+  <p>Generated: {{ timestamp }}</p>
+  <p>Environment: {{ environment }}</p>
+
+  <div class="test-summary">
+    <h2>Test Summary</h2>
+    <table>
+      <tr>
+        <th>Scenario</th>
+        <th>Duration</th>
+        <th>P99 Latency (μs)</th>
+        <th>Max Latency (μs)</th>
+        <th>IPI Rate</th>
+      </tr>
+      {% for scenario in scenarios %}
+      <tr>
+        <td>{{ scenario.name }}</td>
+        <td>{{ scenario.duration }}s</td>
+        <td>{{ scenario.metrics.latency_p99 }}</td>
+        <td>{{ scenario.metrics.latency_max }}</td>
+        <td>{{ scenario.metrics.ipi_rate }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="metric-details">
+    <h2>Detailed Metrics</h2>
+    {% for metric in metrics %}
+    <div class="metric-card">
+      <h3>{{ metric.name }}</h3>
+      <table>
+        {% for field in metric.fields %}
+        <tr>
+          <td>{{ field }}</td>
+          <td>{{ metric[field] }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="chart-section">
+    <h2>Performance Charts</h2>
+    <div class="chart-container">
+      <img src="{{ latency_chart }}" alt="Latency Distribution">
+    </div>
+    <div class="chart-container">
+      <img src="{{ throughput_chart }}" alt="Throughput Over Time">
+    </div>
+  </div>
+</body>
+</html>

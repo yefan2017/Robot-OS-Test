@@ -1,0 +1,65 @@
+# Enhanced IPC Test Automation for WSL2 Ubuntu
+name: IPC Performance Test Suite
+description: Comprehensive IPC testing with detailed metrics and reporting
+
+variables:
+  WSL_HOME: "/home/app/robot-os-test"
+  TEST_DURATION: 60
+  ITERATIONS: 3
+
+monitoring:
+  system:
+    - vmstat 1
+    - mpstat -P ALL 1
+    - pidstat -dru 1
+  process:
+    - perf stat -d -p $PID
+    - strace -c -p $PID
+  network:
+    - ss -tulnp
+    - ethtool -S eth0
+
+test_scenarios:
+  - name: Baseline IPC Performance
+    commands:
+      - sudo ./ipc_latency_test.sh $TEST_DURATION 0 1
+    metrics:
+      - latency_p99
+      - latency_max
+      - ipi_rate
+
+  - name: Cross-NUMA IPC
+    commands:
+      - sudo ./ipc_latency_test.sh $TEST_DURATION 0 4
+    metrics:
+      - latency_p99
+      - latency_max 
+      - ipi_rate
+
+  - name: High Priority Contention
+    setup:
+      - stress-ng --cpu 4 --io 2 --vm 1 &
+    commands:
+      - sudo ./ipc_latency_test.sh $TEST_DURATION 0 1
+    teardown:
+      - pkill stress-ng
+
+reporting:
+  templates:
+    - templates/ipc_performance.html
+    - templates/ipc_latency_charts.html
+  metrics:
+    - name: Latency
+      fields: [min, avg, p90, p99, max]
+    - name: Throughput  
+      fields: [msg_rate, bandwidth]
+    - name: System
+      fields: [cpu_util, mem_util, ipi_rate]
+
+dependencies:
+  - rt-tests
+  - stress-ng
+  - dstat
+  - linux-tools-common
+  - sysstat
+  - ethtool

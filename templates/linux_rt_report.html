@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Linux RT性能测试报告</title>
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    <style>
+        body { font-family: 'SimSun', sans-serif; margin: 20px; }
+        h1, h2 { color: #2c3e50; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .pass { background-color: #d4edda; }
+        .fail { background-color: #f8d7da; }
+        .metric { font-weight: bold; }
+        .chart-container { margin: 20px 0; text-align: center; }
+        #latencyHistogram, #schedulingChart { height: 400px; width: 100%; }
+    </style>
+</head>
+<body>
+    <h1>Linux实时操作系统性能测试报告</h1>
+    <p>生成时间: {{ timestamp }}</p>
+    
+    <h2>测试指标结果</h2>
+    <table>
+        <tr>
+            <th>测试项目</th>
+            <th>指标要求</th>
+            <th>测试结果</th>
+            <th>状态</th>
+        </tr>
+        <tr>
+            <td>平均中断延迟</td>
+            <td>≤ 150μs</td>
+            <td>{{ interrupt_latency }}μs</td>
+            <td class="{{ 'pass' if interrupt_pass else 'fail' }}">
+                {{ '通过' if interrupt_pass else '失败' }}
+            </td>
+        </tr>
+        <tr>
+            <td>最大调度延迟</td>
+            <td>≤ 50μs</td>
+            <td>{{ scheduling_latency }}μs</td>
+            <td class="{{ 'pass' if scheduling_pass else 'fail' }}">
+                {{ '通过' if scheduling_pass else '失败' }}
+            </td>
+        </tr>
+        <tr>
+            <td>最大优先级反转延迟</td>
+            <td>≤ 150μs</td>
+            <td>{{ priority_inversion }}μs</td>
+            <td class="{{ 'pass' if priority_pass else 'fail' }}">
+                {{ '通过' if priority_pass else '失败' }}
+            </td>
+        </tr>
+        <tr>
+            <td>实时进程间消息延迟</td>
+            <td>≤ 200μs</td>
+            <td>{{ ipc_latency }}μs</td>
+            <td class="{{ 'pass' if ipc_pass else 'fail' }}">
+                {{ '通过' if ipc_pass else '失败' }}
+            </td>
+        </tr>
+    </table>
+    
+<div class="chart-container">
+    <div id="latencyHistogram"></div>
+</div>
+<div class="chart-container">
+    <div id="schedulingChart"></div>
+</div>
+<div id="validationTable">
+    <h2>验证结果</h2>
+    <table>
+        <tr><th>测试项</th><th>值</th><th>阈值</th><th>状态</th></tr>
+        {% for check in validation_checks %}
+        <tr>
+            <td>{{ check.test }}</td>
+            <td>{{ check.value }} {{ check.unit }}</td>
+            <td>{{ check.threshold }} {{ check.unit }}</td>
+            <td>{% if check.status %}✅ 通过{% else %}❌ 失败{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% if flamegraph %}
+<div class="chart-container">
+    <h2>内存使用火焰图</h2>
+    <object data="{{ flamegraph }}" type="image/svg+xml" style="width:100%; height:600px;"></object>
+    <p>交互式火焰图显示内存使用模式</p>
+</div>
+{% endif %}
+    
+    {% if error %}
+    <div class="alert alert-danger">
+        <h4>数据处理错误</h4>
+        <p>{{ error }}</p>
+        {% if raw_sample %}
+        <pre>{{ raw_sample }}</pre>
+        {% endif %}
+    </div>
+    {% endif %}
+    
+    <h2>详细测试结果</h2>
+    <pre>{{ detailed_results }}</pre>
+<script>
+function generateCharts() {
+    // Latency Histogram
+    Plotly.newPlot('latencyHistogram', [{
+        x: JSON.parse('{{ latency_data | tojson | safe }}'),
+        type: 'histogram',
+        marker: { color: '#3498db' }
+    }], {
+        title: '中断延迟分布',
+        xaxis: { title: '延迟 (μs)' },
+        yaxis: { title: '计数' }
+    });
+
+    // Scheduling Latency Timeline
+    Plotly.newPlot('schedulingChart', [{
+        y: JSON.parse('{{ scheduling_data | tojson | safe }}'),
+        type: 'scatter',
+        mode: 'lines+markers',
+        line: { color: '#e74c3c' }
+    }], {
+        title: '调度延迟',
+        xaxis: { title: '测量点' },
+        yaxis: { title: '延迟 (μs)' }
+    });
+
+    // Validation table is now rendered server-side
+}
+window.addEventListener('load', generateCharts);
+</script>
+</body>
+</html>

@@ -1,0 +1,6753 @@
+cyclictest:
+  parameters:
+    a:
+      name: a
+      description: '[CPUSET]'
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - a
+    A:
+      name: A
+      description: USEC
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - A
+    b:
+      name: b
+      description: USEC
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - b
+    c:
+      name: c
+      description: CLOCK
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - c
+    d:
+      name: d
+      description: DIST
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - d
+    D:
+      name: D
+      description: --duration=TIME
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - D
+    latency=PM_QOS:
+      name: latency=PM_QOS
+      description: write
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - latency=PM_QOS
+    F:
+      name: F
+      description: --fifo=<path>
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - F
+    h:
+      name: h
+      description: --histogram=US
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - h
+    H:
+      name: H
+      description: --histofall=US
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - H
+    histfile=<path>:
+      name: histfile=<path>
+      description: dump
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - histfile=<path>
+    i:
+      name: i
+      description: INTV
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - i
+    l:
+      name: l
+      description: LOOPS
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - l
+    laptop:
+      name: laptop
+      description: Save
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - laptop
+    m:
+      name: m
+      description: --mlockall
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - m
+    M:
+      name: M
+      description: --refresh_on_max
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - M
+    N:
+      name: N
+      description: --nsecs
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - N
+    o:
+      name: o
+      description: RED
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - o
+    p:
+      name: p
+      description: PRIO
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - p
+    policy=NAME:
+      name: policy=NAME
+      description: policy
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - policy=NAME
+    priospread:
+      name: priospread
+      description: spread
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - priospread
+    q:
+      name: q
+      description: --quiet
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - q
+    r:
+      name: r
+      description: --relative
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - r
+    R:
+      name: R
+      description: --resolution
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - R
+    secaligned:
+      name: secaligned
+      description: '[USEC]'
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - secaligned
+    s:
+      name: s
+      description: --system
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - s
+    S:
+      name: S
+      description: --smp
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - S
+    spike=<trigger>:
+      name: spike=<trigger>
+      description: record
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - spike=<trigger>
+    spike-nodes=[num:
+      name: spike-nodes=[num
+      description: of
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - spike-nodes=[num
+    smi:
+      name: smi
+      description: Enable
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - smi
+    t:
+      name: t
+      description: '[NUM]'
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - t
+    tracemark:
+      name: tracemark
+      description: write
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tracemark
+    u:
+      name: u
+      description: --unbuffered
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - u
+    v:
+      name: v
+      description: --verbose
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - v
+    dbg_cyclictest:
+      name: dbg_cyclictest
+      description: print
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dbg_cyclictest
+    x:
+      name: x
+      description: --posix_timers
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - x
+  metadata:
+    version: '1.0'
+stress-ng:
+  parameters:
+    abort:
+      name: abort
+      description: abort
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - abort
+    aggressive:
+      name: aggressive
+      description: enable
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - aggressive
+    a:
+      name: a
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - a
+    b:
+      name: b
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - b
+    class:
+      name: class
+      description: name
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - class
+    n:
+      name: n
+      description: --dry-run
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - n
+    h:
+      name: h
+      description: --help
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - h
+    ignite-cpu:
+      name: ignite-cpu
+      description: alter
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - ignite-cpu
+    ionice-class:
+      name: ionice-class
+      description: C
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - ionice-class
+    ionice-level:
+      name: ionice-level
+      description: L
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - ionice-level
+    j:
+      name: j
+      description: --job
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - j
+    k:
+      name: k
+      description: --keep-name
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - k
+    log-brief:
+      name: log-brief
+      description: less
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - log-brief
+    log-file:
+      name: log-file
+      description: filename
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - log-file
+    maximize:
+      name: maximize
+      description: enable
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - maximize
+    M:
+      name: M
+      description: --metrics
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - M
+    metrics-brief:
+      name: metrics-brief
+      description: enable
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - metrics-brief
+    minimize:
+      name: minimize
+      description: enable
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - minimize
+    no-madvise:
+      name: no-madvise
+      description: don't
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - no-madvise
+    no-rand-seed:
+      name: no-rand-seed
+      description: seed
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - no-rand-seed
+    page-in:
+      name: page-in
+      description: touch
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - page-in
+    parallel:
+      name: parallel
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - parallel
+    pathological:
+      name: pathological
+      description: enable
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - pathological
+    perf:
+      name: perf
+      description: display
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - perf
+    q:
+      name: q
+      description: --quiet
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - q
+    r:
+      name: r
+      description: --random
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - r
+    sched:
+      name: sched
+      description: type
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sched
+    sched-prio:
+      name: sched-prio
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sched-prio
+    sequential:
+      name: sequential
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sequential
+    stressors:
+      name: stressors
+      description: show
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - stressors
+    syslog:
+      name: syslog
+      description: log
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - syslog
+    taskset:
+      name: taskset
+      description: use
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - taskset
+    temp-path:
+      name: temp-path
+      description: path
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - temp-path
+    thrash:
+      name: thrash
+      description: force
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - thrash
+    t:
+      name: t
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - t
+    timer-slack:
+      name: timer-slack
+      description: enable
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - timer-slack
+    times:
+      name: times
+      description: show
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - times
+    timestamp:
+      name: timestamp
+      description: timestamp
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - timestamp
+    tz:
+      name: tz
+      description: collect
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tz
+    v:
+      name: v
+      description: --verbose
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - v
+    verify:
+      name: verify
+      description: verify
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - verify
+    V:
+      name: V
+      description: --version
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - V
+    Y:
+      name: Y
+      description: --yaml
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - Y
+    x:
+      name: x
+      description: --list
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - x
+    access:
+      name: access
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - access
+    access-ops:
+      name: access-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - access-ops
+    af-alg:
+      name: af-alg
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - af-alg
+    af-alg-ops:
+      name: af-alg-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - af-alg-ops
+    af-alg-dump:
+      name: af-alg-dump
+      description: dump
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - af-alg-dump
+    affinity:
+      name: affinity
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - affinity
+    affinity-ops:
+      name: affinity-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - affinity-ops
+    affinity-rand:
+      name: affinity-rand
+      description: change
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - affinity-rand
+    aio:
+      name: aio
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - aio
+    aio-ops:
+      name: aio-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - aio-ops
+    aio-requests:
+      name: aio-requests
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - aio-requests
+    aiol:
+      name: aiol
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - aiol
+    aiol-ops:
+      name: aiol-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - aiol-ops
+    aiol-requests:
+      name: aiol-requests
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - aiol-requests
+    apparmor:
+      name: apparmor
+      description: start
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - apparmor
+    apparmor-ops:
+      name: apparmor-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - apparmor-ops
+    atomic:
+      name: atomic
+      description: start
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - atomic
+    atomic-ops:
+      name: atomic-ops
+      description: stop
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - atomic-ops
+    bad-altstack:
+      name: bad-altstack
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - bad-altstack
+    bad-altstack-ops:
+      name: bad-altstack-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - bad-altstack-ops
+    B:
+      name: B
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - B
+    bigheap-ops:
+      name: bigheap-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - bigheap-ops
+    bigheap-growth:
+      name: bigheap-growth
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - bigheap-growth
+    bind-mount:
+      name: bind-mount
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - bind-mount
+    bind-mount-ops:
+      name: bind-mount-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - bind-mount-ops
+    binderfs:
+      name: binderfs
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - binderfs
+    binderfs-ops:
+      name: binderfs-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - binderfs-ops
+    branch:
+      name: branch
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - branch
+    branch-ops:
+      name: branch-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - branch-ops
+    brk:
+      name: brk
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - brk
+    brk-ops:
+      name: brk-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - brk-ops
+    brk-notouch:
+      name: brk-notouch
+      description: don't
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - brk-notouch
+    bsearch:
+      name: bsearch
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - bsearch
+    bsearch-ops:
+      name: bsearch-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - bsearch-ops
+    bsearch-size:
+      name: bsearch-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - bsearch-size
+    C:
+      name: C
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - C
+    cache-ops:
+      name: cache-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cache-ops
+    cache-prefetch:
+      name: cache-prefetch
+      description: prefetch
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cache-prefetch
+    cache-flush:
+      name: cache-flush
+      description: flush
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cache-flush
+    cache-fence:
+      name: cache-fence
+      description: serialize
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cache-fence
+    cache-level:
+      name: cache-level
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cache-level
+    cache-ways:
+      name: cache-ways
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cache-ways
+    cap:
+      name: cap
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cap
+    cap-ops:
+      name: cap-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cap-ops
+    chattr:
+      name: chattr
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - chattr
+    chattr-ops:
+      name: chattr-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - chattr-ops
+    chdir:
+      name: chdir
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - chdir
+    chdir-ops:
+      name: chdir-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - chdir-ops
+    chdir-dirs:
+      name: chdir-dirs
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - chdir-dirs
+    chmod:
+      name: chmod
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - chmod
+    chmod-ops:
+      name: chmod-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - chmod-ops
+    chown:
+      name: chown
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - chown
+    chown-ops:
+      name: chown-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - chown-ops
+    chroot:
+      name: chroot
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - chroot
+    chroot-ops:
+      name: chroot-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - chroot-ops
+    clock:
+      name: clock
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - clock
+    clock-ops:
+      name: clock-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - clock-ops
+    clone:
+      name: clone
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - clone
+    clone-ops:
+      name: clone-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - clone-ops
+    clone-max:
+      name: clone-max
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - clone-max
+    close:
+      name: close
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - close
+    close-ops:
+      name: close-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - close-ops
+    context:
+      name: context
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - context
+    context-ops:
+      name: context-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - context-ops
+    copy-file:
+      name: copy-file
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - copy-file
+    copy-file-ops:
+      name: copy-file-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - copy-file-ops
+    copy-file-bytes:
+      name: copy-file-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - copy-file-bytes
+    c:
+      name: c
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - c
+    cpu-ops:
+      name: cpu-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cpu-ops
+    l:
+      name: l
+      description: P,
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - l
+    cpu-load-slice:
+      name: cpu-load-slice
+      description: S
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cpu-load-slice
+    cpu-method:
+      name: cpu-method
+      description: M
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cpu-method
+    cpu-online:
+      name: cpu-online
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cpu-online
+    cpu-online-ops:
+      name: cpu-online-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cpu-online-ops
+    crypt:
+      name: crypt
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - crypt
+    crypt-ops:
+      name: crypt-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - crypt-ops
+    cyclic:
+      name: cyclic
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cyclic
+    cyclic-ops:
+      name: cyclic-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cyclic-ops
+    cyclic-method:
+      name: cyclic-method
+      description: M
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cyclic-method
+    cyclic-dist:
+      name: cyclic-dist
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cyclic-dist
+    cyclic-policy:
+      name: cyclic-policy
+      description: P
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cyclic-policy
+    cyclic-prio:
+      name: cyclic-prio
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cyclic-prio
+    cyclic-sleep:
+      name: cyclic-sleep
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cyclic-sleep
+    daemon:
+      name: daemon
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - daemon
+    daemon-ops:
+      name: daemon-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - daemon-ops
+    dccp:
+      name: dccp
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dccp
+    dccp-domain:
+      name: dccp-domain
+      description: D
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dccp-domain
+    dccp-ops:
+      name: dccp-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dccp-ops
+    dccp-opts:
+      name: dccp-opts
+      description: option
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dccp-opts
+    dccp-port:
+      name: dccp-port
+      description: P
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dccp-port
+    D:
+      name: D
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - D
+    dentry-ops:
+      name: dentry-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dentry-ops
+    dentry-order:
+      name: dentry-order
+      description: O
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dentry-order
+    dentries:
+      name: dentries
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dentries
+    dev:
+      name: dev
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dev
+    dev-ops:
+      name: dev-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dev-ops
+    dev-shm:
+      name: dev-shm
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dev-shm
+    dev-shm-ops:
+      name: dev-shm-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dev-shm-ops
+    dir:
+      name: dir
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dir
+    dir-ops:
+      name: dir-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dir-ops
+    dir-dirs:
+      name: dir-dirs
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dir-dirs
+    dirdeep:
+      name: dirdeep
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dirdeep
+    dirdeep-ops:
+      name: dirdeep-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dirdeep-ops
+    dirdeep-dirs:
+      name: dirdeep-dirs
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dirdeep-dirs
+    dirdeep-inodes:
+      name: dirdeep-inodes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dirdeep-inodes
+    dnotify:
+      name: dnotify
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dnotify
+    dnotify-ops:
+      name: dnotify-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dnotify-ops
+    dup:
+      name: dup
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dup
+    dup-ops:
+      name: dup-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dup-ops
+    dynlib:
+      name: dynlib
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dynlib
+    dynlib-ops:
+      name: dynlib-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dynlib-ops
+    efivar:
+      name: efivar
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - efivar
+    efivar-ops:
+      name: efivar-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - efivar-ops
+    enosys:
+      name: enosys
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - enosys
+    enosys-ops:
+      name: enosys-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - enosys-ops
+    env:
+      name: env
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - env
+    env-ops:
+      name: env-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - env-ops
+    epoll:
+      name: epoll
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - epoll
+    epoll-ops:
+      name: epoll-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - epoll-ops
+    epoll-port:
+      name: epoll-port
+      description: P
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - epoll-port
+    epoll-domain:
+      name: epoll-domain
+      description: D
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - epoll-domain
+    eventfd:
+      name: eventfd
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - eventfd
+    eventfd-ops:
+      name: eventfd-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - eventfd-ops
+    eventfs-nonblock:
+      name: eventfs-nonblock
+      description: poll
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - eventfs-nonblock
+    exec:
+      name: exec
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - exec
+    exec-ops:
+      name: exec-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - exec-ops
+    exec-max:
+      name: exec-max
+      description: P
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - exec-max
+    fallocate:
+      name: fallocate
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fallocate
+    fallocate-ops:
+      name: fallocate-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fallocate-ops
+    fallocate-bytes:
+      name: fallocate-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fallocate-bytes
+    fanotify:
+      name: fanotify
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fanotify
+    fanotify-ops:
+      name: fanotify-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fanotify-ops
+    fault:
+      name: fault
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fault
+    fault-ops:
+      name: fault-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fault-ops
+    fcntl:
+      name: fcntl
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fcntl
+    fcntl-ops:
+      name: fcntl-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fcntl-ops
+    fiemap:
+      name: fiemap
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fiemap
+    fiemap-ops:
+      name: fiemap-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fiemap-ops
+    fiemap-bytes:
+      name: fiemap-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fiemap-bytes
+    fifo:
+      name: fifo
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fifo
+    fifo-ops:
+      name: fifo-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fifo-ops
+    fifo-readers:
+      name: fifo-readers
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fifo-readers
+    file-ioctl:
+      name: file-ioctl
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - file-ioctl
+    file-ioctl-ops:
+      name: file-ioctl-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - file-ioctl-ops
+    filename:
+      name: filename
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - filename
+    filename-ops:
+      name: filename-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - filename-ops
+    filename-opts:
+      name: filename-opts
+      description: opt
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - filename-opts
+    flock:
+      name: flock
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - flock
+    flock-ops:
+      name: flock-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - flock-ops
+    f:
+      name: f
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - f
+    fork-ops:
+      name: fork-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fork-ops
+    fork-max:
+      name: fork-max
+      description: P
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fork-max
+    fp-error:
+      name: fp-error
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fp-error
+    fp-error-ops:
+      name: fp-error-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fp-error-ops
+    fstat:
+      name: fstat
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fstat
+    fstat-ops:
+      name: fstat-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fstat-ops
+    fstat-dir:
+      name: fstat-dir
+      description: path
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fstat-dir
+    full:
+      name: full
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - full
+    full-ops:
+      name: full-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - full-ops
+    funccall:
+      name: funccall
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - funccall
+    funccall-ops:
+      name: funccall-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - funccall-ops
+    funccall-method:
+      name: funccall-method
+      description: M
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - funccall-method
+    funcret:
+      name: funcret
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - funcret
+    funcret-ops:
+      name: funcret-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - funcret-ops
+    funcret-method:
+      name: funcret-method
+      description: M
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - funcret-method
+    futex:
+      name: futex
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - futex
+    futex-ops:
+      name: futex-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - futex-ops
+    get:
+      name: get
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - get
+    get-ops:
+      name: get-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - get-ops
+    getdent:
+      name: getdent
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - getdent
+    getdent-ops:
+      name: getdent-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - getdent-ops
+    getrandom:
+      name: getrandom
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - getrandom
+    getrandom-ops:
+      name: getrandom-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - getrandom-ops
+    handle:
+      name: handle
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - handle
+    handle-ops:
+      name: handle-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - handle-ops
+    d:
+      name: d
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - d
+    hdd-ops:
+      name: hdd-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - hdd-ops
+    hdd-bytes:
+      name: hdd-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - hdd-bytes
+    hdd-opts:
+      name: hdd-opts
+      description: list
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - hdd-opts
+    hdd-write-size:
+      name: hdd-write-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - hdd-write-size
+    heapsort:
+      name: heapsort
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - heapsort
+    heapsort-ops:
+      name: heapsort-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - heapsort-ops
+    heapsort-size:
+      name: heapsort-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - heapsort-size
+    hrtimers:
+      name: hrtimers
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - hrtimers
+    hrtimers-ops:
+      name: hrtimers-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - hrtimers-ops
+    hsearch:
+      name: hsearch
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - hsearch
+    hsearch-ops:
+      name: hsearch-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - hsearch-ops
+    hsearch-size:
+      name: hsearch-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - hsearch-size
+    icache:
+      name: icache
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - icache
+    icache-ops:
+      name: icache-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - icache-ops
+    icmp-flood:
+      name: icmp-flood
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - icmp-flood
+    icmp-flood-ops:
+      name: icmp-flood-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - icmp-flood-ops
+    idle-page:
+      name: idle-page
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - idle-page
+    idle-page-ops:
+      name: idle-page-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - idle-page-ops
+    inode-flags:
+      name: inode-flags
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - inode-flags
+    inode-flags-ops:
+      name: inode-flags-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - inode-flags-ops
+    inotify:
+      name: inotify
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - inotify
+    inotify-ops:
+      name: inotify-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - inotify-ops
+    i:
+      name: i
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - i
+    io-ops:
+      name: io-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - io-ops
+    iomix:
+      name: iomix
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - iomix
+    iomix-bytes:
+      name: iomix-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - iomix-bytes
+    iomix-ops:
+      name: iomix-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - iomix-ops
+    ioport:
+      name: ioport
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - ioport
+    ioport-ops:
+      name: ioport-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - ioport-ops
+    ioprio:
+      name: ioprio
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - ioprio
+    ioprio-ops:
+      name: ioprio-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - ioprio-ops
+    ipsec-mb:
+      name: ipsec-mb
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - ipsec-mb
+    ipsec-mb-ops:
+      name: ipsec-mb-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - ipsec-mb-ops
+    ipsec-mb-feature:
+      name: ipsec-mb-feature
+      description: F
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - ipsec-mb-feature
+    itimer:
+      name: itimer
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - itimer
+    itimer-ops:
+      name: itimer-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - itimer-ops
+    itimer-rand:
+      name: itimer-rand
+      description: enable
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - itimer-rand
+    judy:
+      name: judy
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - judy
+    judy-ops:
+      name: judy-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - judy-ops
+    judy-size:
+      name: judy-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - judy-size
+    kcmp:
+      name: kcmp
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - kcmp
+    kcmp-ops:
+      name: kcmp-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - kcmp-ops
+    key:
+      name: key
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - key
+    key-ops:
+      name: key-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - key-ops
+    kill:
+      name: kill
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - kill
+    kill-ops:
+      name: kill-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - kill-ops
+    klog:
+      name: klog
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - klog
+    klog-ops:
+      name: klog-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - klog-ops
+    lease:
+      name: lease
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - lease
+    lease-ops:
+      name: lease-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - lease-ops
+    lease-breakers:
+      name: lease-breakers
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - lease-breakers
+    link:
+      name: link
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - link
+    link-ops:
+      name: link-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - link-ops
+    locka:
+      name: locka
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - locka
+    locka-ops:
+      name: locka-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - locka-ops
+    lockbus:
+      name: lockbus
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - lockbus
+    lockbus-ops:
+      name: lockbus-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - lockbus-ops
+    lockf:
+      name: lockf
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - lockf
+    lockf-ops:
+      name: lockf-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - lockf-ops
+    lockf-nonblock:
+      name: lockf-nonblock
+      description: don't
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - lockf-nonblock
+    lockofd:
+      name: lockofd
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - lockofd
+    lockofd-ops:
+      name: lockofd-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - lockofd-ops
+    longjmp:
+      name: longjmp
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - longjmp
+    longjmp-ops:
+      name: longjmp-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - longjmp-ops
+    loop:
+      name: loop
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - loop
+    loop-ops:
+      name: loop-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - loop-ops
+    lsearch:
+      name: lsearch
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - lsearch
+    lsearch-ops:
+      name: lsearch-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - lsearch-ops
+    lsearch-size:
+      name: lsearch-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - lsearch-size
+    madvise:
+      name: madvise
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - madvise
+    madvise-ops:
+      name: madvise-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - madvise-ops
+    malloc:
+      name: malloc
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - malloc
+    malloc-bytes:
+      name: malloc-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - malloc-bytes
+    malloc-max:
+      name: malloc-max
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - malloc-max
+    malloc-ops:
+      name: malloc-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - malloc-ops
+    malloc-thresh:
+      name: malloc-thresh
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - malloc-thresh
+    matrix:
+      name: matrix
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - matrix
+    matrix-ops:
+      name: matrix-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - matrix-ops
+    matrix-method:
+      name: matrix-method
+      description: M
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - matrix-method
+    matrix-size:
+      name: matrix-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - matrix-size
+    matrix-yx:
+      name: matrix-yx
+      description: matrix
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - matrix-yx
+    matrix-3d:
+      name: matrix-3d
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - matrix-3d
+    matrix-3d-ops:
+      name: matrix-3d-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - matrix-3d-ops
+    matrix-3d-method:
+      name: matrix-3d-method
+      description: M
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - matrix-3d-method
+    matrix-3d-size:
+      name: matrix-3d-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - matrix-3d-size
+    matrix-3d-zyx:
+      name: matrix-3d-zyx
+      description: matrix
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - matrix-3d-zyx
+    mcontend:
+      name: mcontend
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mcontend
+    mcontend-ops:
+      name: mcontend-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mcontend-ops
+    membarrier:
+      name: membarrier
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - membarrier
+    membarrier-ops:
+      name: membarrier-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - membarrier-ops
+    memcpy:
+      name: memcpy
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - memcpy
+    memcpy-ops:
+      name: memcpy-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - memcpy-ops
+    memcpy-method:
+      name: memcpy-method
+      description: M
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - memcpy-method
+    memfd:
+      name: memfd
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - memfd
+    memfd-bytes:
+      name: memfd-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - memfd-bytes
+    memfd-fds:
+      name: memfd-fds
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - memfd-fds
+    memfd-ops:
+      name: memfd-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - memfd-ops
+    memhotplug:
+      name: memhotplug
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - memhotplug
+    memhotplug-ops:
+      name: memhotplug-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - memhotplug-ops
+    memrate:
+      name: memrate
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - memrate
+    memrate-ops:
+      name: memrate-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - memrate-ops
+    memrate-bytes:
+      name: memrate-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - memrate-bytes
+    memrate-rd-mbs:
+      name: memrate-rd-mbs
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - memrate-rd-mbs
+    memrate-wr-mbs:
+      name: memrate-wr-mbs
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - memrate-wr-mbs
+    memthrash:
+      name: memthrash
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - memthrash
+    memthrash-ops:
+      name: memthrash-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - memthrash-ops
+    memthrash-method:
+      name: memthrash-method
+      description: M
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - memthrash-method
+    mergesort:
+      name: mergesort
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mergesort
+    mergesort-ops:
+      name: mergesort-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mergesort-ops
+    mergesort-size:
+      name: mergesort-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mergesort-size
+    mincore:
+      name: mincore
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mincore
+    mincore-ops:
+      name: mincore-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mincore-ops
+    mincore-random:
+      name: mincore-random
+      description: randomly
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mincore-random
+    mknod:
+      name: mknod
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mknod
+    mknod-ops:
+      name: mknod-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mknod-ops
+    mlock:
+      name: mlock
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mlock
+    mlock-ops:
+      name: mlock-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mlock-ops
+    mlockmany:
+      name: mlockmany
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mlockmany
+    mlockmany-ops:
+      name: mlockmany-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mlockmany-ops
+    mmap:
+      name: mmap
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mmap
+    mmap-ops:
+      name: mmap-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mmap-ops
+    mmap-async:
+      name: mmap-async
+      description: using
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mmap-async
+    mmap-bytes:
+      name: mmap-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mmap-bytes
+    mmap-file:
+      name: mmap-file
+      description: mmap
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mmap-file
+    mmap-mprotect:
+      name: mmap-mprotect
+      description: enable
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mmap-mprotect
+    mmap-osync:
+      name: mmap-osync
+      description: enable
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mmap-osync
+    mmap-odirect:
+      name: mmap-odirect
+      description: enable
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mmap-odirect
+    mmapaddr:
+      name: mmapaddr
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mmapaddr
+    mmapaddr-ops:
+      name: mmapaddr-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mmapaddr-ops
+    mmapfixed:
+      name: mmapfixed
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mmapfixed
+    mmapfixed-ops:
+      name: mmapfixed-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mmapfixed-ops
+    mmapfork:
+      name: mmapfork
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mmapfork
+    mmapfork-ops:
+      name: mmapfork-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mmapfork-ops
+    mmapmany:
+      name: mmapmany
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mmapmany
+    mmapmany-ops:
+      name: mmapmany-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mmapmany-ops
+    mq:
+      name: mq
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mq
+    mq-ops:
+      name: mq-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mq-ops
+    mq-size:
+      name: mq-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mq-size
+    mremap:
+      name: mremap
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mremap
+    mremap-ops:
+      name: mremap-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mremap-ops
+    mremap-bytes:
+      name: mremap-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - mremap-bytes
+    msg:
+      name: msg
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - msg
+    msg-ops:
+      name: msg-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - msg-ops
+    msg-types:
+      name: msg-types
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - msg-types
+    msync:
+      name: msync
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - msync
+    msync-ops:
+      name: msync-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - msync-ops
+    msync-bytes:
+      name: msync-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - msync-bytes
+    netdev:
+      name: netdev
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - netdev
+    netdev-ops:
+      name: netdev-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - netdev-ops
+    netlink-proc:
+      name: netlink-proc
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - netlink-proc
+    netlink-proc-ops:
+      name: netlink-proc-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - netlink-proc-ops
+    netlink-task:
+      name: netlink-task
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - netlink-task
+    netlink-task-ops:
+      name: netlink-task-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - netlink-task-ops
+    nice:
+      name: nice
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - nice
+    nice-ops:
+      name: nice-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - nice-ops
+    nop:
+      name: nop
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - nop
+    nop-ops:
+      name: nop-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - nop-ops
+    'null':
+      name: 'null'
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - 'null'
+    null-ops:
+      name: null-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - null-ops
+    numa:
+      name: numa
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - numa
+    numa-ops:
+      name: numa-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - numa-ops
+    oom-pipe:
+      name: oom-pipe
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - oom-pipe
+    oom-pipe-ops:
+      name: oom-pipe-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - oom-pipe-ops
+    opcode:
+      name: opcode
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - opcode
+    opcode-ops:
+      name: opcode-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - opcode-ops
+    opcode-method:
+      name: opcode-method
+      description: M
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - opcode-method
+    o:
+      name: o
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - o
+    open-ops:
+      name: open-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - open-ops
+    personality:
+      name: personality
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - personality
+    personality-ops:
+      name: personality-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - personality-ops
+    physpage:
+      name: physpage
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - physpage
+    physpage-ops:
+      name: physpage-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - physpage-ops
+    pidfd:
+      name: pidfd
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - pidfd
+    pidfd-ops:
+      name: pidfd-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - pidfd-ops
+    p:
+      name: p
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - p
+    pipe-ops:
+      name: pipe-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - pipe-ops
+    pipe-data-size:
+      name: pipe-data-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - pipe-data-size
+    pipe-size:
+      name: pipe-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - pipe-size
+    pipeherd-ops:
+      name: pipeherd-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - pipeherd-ops
+    pipeherd-yield:
+      name: pipeherd-yield
+      description: force
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - pipeherd-yield
+    pkey:
+      name: pkey
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - pkey
+    pkey-ops:
+      name: pkey-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - pkey-ops
+    P:
+      name: P
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - P
+    poll-ops:
+      name: poll-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - poll-ops
+    procfs:
+      name: procfs
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - procfs
+    procfs-ops:
+      name: procfs-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - procfs-ops
+    pthread:
+      name: pthread
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - pthread
+    pthread-ops:
+      name: pthread-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - pthread-ops
+    pthread-max:
+      name: pthread-max
+      description: P
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - pthread-max
+    ptrace:
+      name: ptrace
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - ptrace
+    ptrace-ops:
+      name: ptrace-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - ptrace-ops
+    pty:
+      name: pty
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - pty
+    pty-ops:
+      name: pty-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - pty-ops
+    pty-max:
+      name: pty-max
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - pty-max
+    Q:
+      name: Q
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - Q
+    qsort-ops:
+      name: qsort-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - qsort-ops
+    qsort-size:
+      name: qsort-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - qsort-size
+    quota:
+      name: quota
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - quota
+    quota-ops:
+      name: quota-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - quota-ops
+    radixsort:
+      name: radixsort
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - radixsort
+    radixsort-ops:
+      name: radixsort-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - radixsort-ops
+    radixsort-size:
+      name: radixsort-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - radixsort-size
+    ramfs:
+      name: ramfs
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - ramfs
+    ramfs-ops:
+      name: ramfs-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - ramfs-ops
+    ramfs-bytes:
+      name: ramfs-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - ramfs-bytes
+    rawdev:
+      name: rawdev
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - rawdev
+    rawdev-ops:
+      name: rawdev-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - rawdev-ops
+    rawdev-method:
+      name: rawdev-method
+      description: M
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - rawdev-method
+    rawsock:
+      name: rawsock
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - rawsock
+    rawsock-ops:
+      name: rawsock-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - rawsock-ops
+    rdrand:
+      name: rdrand
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - rdrand
+    rdrand-ops:
+      name: rdrand-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - rdrand-ops
+    readahead:
+      name: readahead
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - readahead
+    readahead-bytes:
+      name: readahead-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - readahead-bytes
+    readahead-ops:
+      name: readahead-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - readahead-ops
+    reboot:
+      name: reboot
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - reboot
+    reboot-ops:
+      name: reboot-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - reboot-ops
+    remap:
+      name: remap
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - remap
+    remap-ops:
+      name: remap-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - remap-ops
+    R:
+      name: R
+      description: --rename
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - R
+    rename-ops:
+      name: rename-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - rename-ops
+    resources:
+      name: resources
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - resources
+    resources-ops:
+      name: resources-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - resources-ops
+    revio:
+      name: revio
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - revio
+    revio-ops:
+      name: revio-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - revio-ops
+    rmap:
+      name: rmap
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - rmap
+    rmap-ops:
+      name: rmap-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - rmap-ops
+    rtc:
+      name: rtc
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - rtc
+    rtc-ops:
+      name: rtc-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - rtc-ops
+    schedpolicy:
+      name: schedpolicy
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - schedpolicy
+    schedpolicy-ops:
+      name: schedpolicy-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - schedpolicy-ops
+    sctp:
+      name: sctp
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sctp
+    sctp-ops:
+      name: sctp-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sctp-ops
+    sctp-domain:
+      name: sctp-domain
+      description: D
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sctp-domain
+    sctp-port:
+      name: sctp-port
+      description: P
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sctp-port
+    sctp-sched:
+      name: sctp-sched
+      description: S
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sctp-sched
+    seal:
+      name: seal
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - seal
+    seal-ops:
+      name: seal-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - seal-ops
+    seccomp:
+      name: seccomp
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - seccomp
+    seccomp-ops:
+      name: seccomp-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - seccomp-ops
+    seek:
+      name: seek
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - seek
+    seek-ops:
+      name: seek-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - seek-ops
+    seek-punch:
+      name: seek-punch
+      description: punch
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - seek-punch
+    seek-size:
+      name: seek-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - seek-size
+    sem:
+      name: sem
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sem
+    sem-ops:
+      name: sem-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sem-ops
+    sem-procs:
+      name: sem-procs
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sem-procs
+    sem-sysv:
+      name: sem-sysv
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sem-sysv
+    sem-sysv-ops:
+      name: sem-sysv-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sem-sysv-ops
+    sem-sysv-procs:
+      name: sem-sysv-procs
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sem-sysv-procs
+    sendfile:
+      name: sendfile
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sendfile
+    sendfile-ops:
+      name: sendfile-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sendfile-ops
+    sendfile-size:
+      name: sendfile-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sendfile-size
+    set:
+      name: set
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - set
+    set-ops:
+      name: set-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - set-ops
+    shellsort:
+      name: shellsort
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - shellsort
+    shellsort-ops:
+      name: shellsort-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - shellsort-ops
+    shellsort-size:
+      name: shellsort-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - shellsort-size
+    shm:
+      name: shm
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - shm
+    shm-ops:
+      name: shm-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - shm-ops
+    shm-bytes:
+      name: shm-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - shm-bytes
+    shm-segs:
+      name: shm-segs
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - shm-segs
+    shm-sysv:
+      name: shm-sysv
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - shm-sysv
+    shm-sysv-ops:
+      name: shm-sysv-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - shm-sysv-ops
+    shm-sysv-bytes:
+      name: shm-sysv-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - shm-sysv-bytes
+    shm-sysv-segs:
+      name: shm-sysv-segs
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - shm-sysv-segs
+    sigfd:
+      name: sigfd
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigfd
+    sigfd-ops:
+      name: sigfd-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigfd-ops
+    sigfpe:
+      name: sigfpe
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigfpe
+    sigfpe-ops:
+      name: sigfpe-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigfpe-ops
+    sigio:
+      name: sigio
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigio
+    sigio-ops:
+      name: sigio-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigio-ops
+    sigpending:
+      name: sigpending
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigpending
+    sigpending-ops:
+      name: sigpending-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigpending-ops
+    sigpipe:
+      name: sigpipe
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigpipe
+    sigpipe-ops:
+      name: sigpipe-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigpipe-ops
+    sigq:
+      name: sigq
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigq
+    sigq-ops:
+      name: sigq-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigq-ops
+    sigrt:
+      name: sigrt
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigrt
+    sigrt-ops:
+      name: sigrt-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigrt-ops
+    sigsegv:
+      name: sigsegv
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigsegv
+    sigsegv-ops:
+      name: sigsegv-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigsegv-ops
+    sigsuspend:
+      name: sigsuspend
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigsuspend
+    sigsuspend-ops:
+      name: sigsuspend-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sigsuspend-ops
+    skiplist:
+      name: skiplist
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - skiplist
+    skiplist-ops:
+      name: skiplist-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - skiplist-ops
+    skiplist-size:
+      name: skiplist-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - skiplist-size
+    sleep:
+      name: sleep
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sleep
+    sleep-ops:
+      name: sleep-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sleep-ops
+    sleep-max:
+      name: sleep-max
+      description: P
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sleep-max
+    S:
+      name: S
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - S
+    sock-domain:
+      name: sock-domain
+      description: D
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sock-domain
+    sock-nodelay:
+      name: sock-nodelay
+      description: disable
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sock-nodelay
+    sock-ops:
+      name: sock-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sock-ops
+    sock-opts:
+      name: sock-opts
+      description: option
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sock-opts
+    sock-port:
+      name: sock-port
+      description: P
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sock-port
+    sock-type:
+      name: sock-type
+      description: T
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sock-type
+    sockdiag:
+      name: sockdiag
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sockdiag
+    sockdiag-ops:
+      name: sockdiag-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sockdiag-ops
+    sockfd:
+      name: sockfd
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sockfd
+    sockfd-ops:
+      name: sockfd-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sockfd-ops
+    sockfd-port:
+      name: sockfd-port
+      description: P
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sockfd-port
+    sockpair:
+      name: sockpair
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sockpair
+    sockpair-ops:
+      name: sockpair-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sockpair-ops
+    sockmany:
+      name: sockmany
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sockmany
+    sockmany-ops:
+      name: sockmany-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sockmany-ops
+    softlockup:
+      name: softlockup
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - softlockup
+    softlockup-ops:
+      name: softlockup-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - softlockup-ops
+    spawn:
+      name: spawn
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - spawn
+    spawn-ops:
+      name: spawn-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - spawn-ops
+    splice:
+      name: splice
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - splice
+    splice-ops:
+      name: splice-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - splice-ops
+    splice-bytes:
+      name: splice-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - splice-bytes
+    stack:
+      name: stack
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - stack
+    stack-ops:
+      name: stack-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - stack-ops
+    stack-fill:
+      name: stack-fill
+      description: fill
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - stack-fill
+    stackmmap:
+      name: stackmmap
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - stackmmap
+    stackmmap-ops:
+      name: stackmmap-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - stackmmap-ops
+    str:
+      name: str
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - str
+    str-method:
+      name: str-method
+      description: func
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - str-method
+    str-ops:
+      name: str-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - str-ops
+    stream:
+      name: stream
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - stream
+    stream-ops:
+      name: stream-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - stream-ops
+    stream-index:
+      name: stream-index
+      description: specify
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - stream-index
+    stream-l3-size:
+      name: stream-l3-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - stream-l3-size
+    stream-madvise:
+      name: stream-madvise
+      description: M
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - stream-madvise
+    swap:
+      name: swap
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - swap
+    swap-ops:
+      name: swap-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - swap-ops
+    s:
+      name: s
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - s
+    switch-ops:
+      name: switch-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - switch-ops
+    switch-freq:
+      name: switch-freq
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - switch-freq
+    symlink:
+      name: symlink
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - symlink
+    symlink-ops:
+      name: symlink-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - symlink-ops
+    sync-file:
+      name: sync-file
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sync-file
+    sync-file-ops:
+      name: sync-file-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sync-file-ops
+    sync-file-bytes:
+      name: sync-file-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sync-file-bytes
+    sysbadaddr:
+      name: sysbadaddr
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sysbadaddr
+    sysbadaddr-ops:
+      name: sysbadaddr-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sysbadaddr-ops
+    sysinfo:
+      name: sysinfo
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sysinfo
+    sysinfo-ops:
+      name: sysinfo-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sysinfo-ops
+    sysfs:
+      name: sysfs
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sysfs
+    sysfs-ops:
+      name: sysfs-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sysfs-ops
+    tee:
+      name: tee
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tee
+    tee-ops:
+      name: tee-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tee-ops
+    T:
+      name: T
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - T
+    timer-ops:
+      name: timer-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - timer-ops
+    timer-freq:
+      name: timer-freq
+      description: F
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - timer-freq
+    timer-rand:
+      name: timer-rand
+      description: enable
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - timer-rand
+    timerfd:
+      name: timerfd
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - timerfd
+    timerfd-ops:
+      name: timerfd-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - timerfd-ops
+    timerfd-freq:
+      name: timerfd-freq
+      description: F
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - timerfd-freq
+    timerfd-rand:
+      name: timerfd-rand
+      description: enable
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - timerfd-rand
+    tlb-shootdown:
+      name: tlb-shootdown
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tlb-shootdown
+    tlb-shootdown-ops:
+      name: tlb-shootdown-ops
+      description: Nstop
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tlb-shootdown-ops
+    tmpfs:
+      name: tmpfs
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tmpfs
+    tmpfs-ops:
+      name: tmpfs-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tmpfs-ops
+    tmpfs-mmap-async:
+      name: tmpfs-mmap-async
+      description: using
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tmpfs-mmap-async
+    tmpfs-mmap-file:
+      name: tmpfs-mmap-file
+      description: mmap
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tmpfs-mmap-file
+    tree:
+      name: tree
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tree
+    tree-ops:
+      name: tree-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tree-ops
+    tree-method:
+      name: tree-method
+      description: M
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tree-method
+    tree-size:
+      name: tree-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tree-size
+    tsc:
+      name: tsc
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tsc
+    tsc-ops:
+      name: tsc-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tsc-ops
+    tsearch:
+      name: tsearch
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tsearch
+    tsearch-ops:
+      name: tsearch-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tsearch-ops
+    tsearch-size:
+      name: tsearch-size
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tsearch-size
+    tun:
+      name: tun
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tun
+    tun-ops:
+      name: tun-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tun-ops
+    tun-tap:
+      name: tun-tap
+      description: use
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - tun-tap
+    udp:
+      name: udp
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - udp
+    udp-ops:
+      name: udp-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - udp-ops
+    udp-domain:
+      name: udp-domain
+      description: D
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - udp-domain
+    udp-lite:
+      name: udp-lite
+      description: use
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - udp-lite
+    udp-port:
+      name: udp-port
+      description: P
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - udp-port
+    udp-flood:
+      name: udp-flood
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - udp-flood
+    udp-flood-ops:
+      name: udp-flood-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - udp-flood-ops
+    udp-flood-domain:
+      name: udp-flood-domain
+      description: D
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - udp-flood-domain
+    unshare:
+      name: unshare
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - unshare
+    unshare-ops:
+      name: unshare-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - unshare-ops
+    u:
+      name: u
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - u
+    urandom-ops:
+      name: urandom-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - urandom-ops
+    userfaultfd:
+      name: userfaultfd
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - userfaultfd
+    userfaultfd-ops:
+      name: userfaultfd-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - userfaultfd-ops
+    utime:
+      name: utime
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - utime
+    utime-ops:
+      name: utime-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - utime-ops
+    utime-fsync:
+      name: utime-fsync
+      description: force
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - utime-fsync
+    vdso:
+      name: vdso
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vdso
+    vdso-ops:
+      name: vdso-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vdso-ops
+    vdso-func:
+      name: vdso-func
+      description: F
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vdso-func
+    vecmath:
+      name: vecmath
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vecmath
+    vecmath-ops:
+      name: vecmath-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vecmath-ops
+    vfork:
+      name: vfork
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vfork
+    vfork-ops:
+      name: vfork-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vfork-ops
+    vfork-max:
+      name: vfork-max
+      description: P
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vfork-max
+    vforkmany:
+      name: vforkmany
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vforkmany
+    vforkmany-ops:
+      name: vforkmany-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vforkmany-ops
+    m:
+      name: m
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - m
+    vm-bytes:
+      name: vm-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-bytes
+    vm-hang:
+      name: vm-hang
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-hang
+    vm-keep:
+      name: vm-keep
+      description: redirty
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-keep
+    vm-ops:
+      name: vm-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-ops
+    vm-locked:
+      name: vm-locked
+      description: lock
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-locked
+    vm-madvise:
+      name: vm-madvise
+      description: M
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-madvise
+    vm-method:
+      name: vm-method
+      description: M
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-method
+    vm-populate:
+      name: vm-populate
+      description: populate
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-populate
+    vm-addr:
+      name: vm-addr
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-addr
+    vm-addr-ops:
+      name: vm-addr-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-addr-ops
+    vm-rw:
+      name: vm-rw
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-rw
+    vm-rw-bytes:
+      name: vm-rw-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-rw-bytes
+    vm-rw-ops:
+      name: vm-rw-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-rw-ops
+    vm-segv:
+      name: vm-segv
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-segv
+    vm-segv-ops:
+      name: vm-segv-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-segv-ops
+    vm-splice:
+      name: vm-splice
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-splice
+    vm-splice-ops:
+      name: vm-splice-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-splice-ops
+    vm-splice-bytes:
+      name: vm-splice-bytes
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - vm-splice-bytes
+    wait:
+      name: wait
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - wait
+    wait-ops:
+      name: wait-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - wait-ops
+    watchdog:
+      name: watchdog
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - watchdog
+    watchdog-ops:
+      name: watchdog-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - watchdog-ops
+    wcs:
+      name: wcs
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - wcs
+    wcs-method:
+      name: wcs-method
+      description: func
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - wcs-method
+    wcs-ops:
+      name: wcs-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - wcs-ops
+    x86syscall:
+      name: x86syscall
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - x86syscall
+    x86syscall-ops:
+      name: x86syscall-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - x86syscall-ops
+    x86syscall-func:
+      name: x86syscall-func
+      description: F
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - x86syscall-func
+    xattr:
+      name: xattr
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - xattr
+    xattr-ops:
+      name: xattr-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - xattr-ops
+    y:
+      name: y
+      description: N,
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - y
+    yield-ops:
+      name: yield-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - yield-ops
+    zero:
+      name: zero
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - zero
+    zero-ops:
+      name: zero-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - zero-ops
+    zlib:
+      name: zlib
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - zlib
+    zlib-ops:
+      name: zlib-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - zlib-ops
+    zlib-level:
+      name: zlib-level
+      description: L
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - zlib-level
+    zlib-method:
+      name: zlib-method
+      description: M
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - zlib-method
+    zombie:
+      name: zombie
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - zombie
+    zombie-ops:
+      name: zombie-ops
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - zombie-ops
+    zombie-max:
+      name: zombie-max
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - zombie-max
+  metadata:
+    version: '1.0'
+iperf3:
+  parameters:
+    p:
+      name: p
+      description: --port
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - p
+    f:
+      name: f
+      description: --format
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - f
+    i:
+      name: i
+      description: --interval
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - i
+    F:
+      name: F
+      description: --file
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - F
+    A:
+      name: A
+      description: --affinity
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - A
+    B:
+      name: B
+      description: --bind
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - B
+    V:
+      name: V
+      description: --verbose
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - V
+    J:
+      name: J
+      description: --json
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - J
+    logfile:
+      name: logfile
+      description: f
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - logfile
+    forceflush:
+      name: forceflush
+      description: force
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - forceflush
+    d:
+      name: d
+      description: --debug
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - d
+    v:
+      name: v
+      description: --version
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - v
+    h:
+      name: h
+      description: --help
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - h
+    s:
+      name: s
+      description: --server
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - s
+    D:
+      name: D
+      description: --daemon
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - D
+    I:
+      name: I
+      description: --pidfile
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - I
+    '1':
+      name: '1'
+      description: --one-off
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - '1'
+    rsa-private-key-path:
+      name: rsa-private-key-path
+      description: path
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - rsa-private-key-path
+    authorized-users-path:
+      name: authorized-users-path
+      description: path
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - authorized-users-path
+    c:
+      name: c
+      description: --client
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - c
+    sctp:
+      name: sctp
+      description: use
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - sctp
+    X:
+      name: X
+      description: --xbind
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - X
+    nstreams:
+      name: nstreams
+      description: '#'
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - nstreams
+    u:
+      name: u
+      description: --udp
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - u
+    connect-timeout:
+      name: connect-timeout
+      description: '#'
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - connect-timeout
+    b:
+      name: b
+      description: --bitrate
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - b
+    pacing-timer:
+      name: pacing-timer
+      description: '#[KMG]'
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - pacing-timer
+    fq-rate:
+      name: fq-rate
+      description: '#[KMG]'
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - fq-rate
+    t:
+      name: t
+      description: --time
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - t
+    n:
+      name: n
+      description: --bytes
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - n
+    k:
+      name: k
+      description: --blockcount
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - k
+    l:
+      name: l
+      description: --length
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - l
+    cport:
+      name: cport
+      description: <port>
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - cport
+    P:
+      name: P
+      description: --parallel
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - P
+    R:
+      name: R
+      description: --reverse
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - R
+    bidir:
+      name: bidir
+      description: run
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - bidir
+    w:
+      name: w
+      description: --window
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - w
+    C:
+      name: C
+      description: --congestion
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - C
+    M:
+      name: M
+      description: --set-mss
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - M
+    N:
+      name: N
+      description: --no-delay
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - N
+    '4':
+      name: '4'
+      description: --version4
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - '4'
+    '6':
+      name: '6'
+      description: --version6
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - '6'
+    S:
+      name: S
+      description: --tos
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - S
+    dscp:
+      name: dscp
+      description: N
+      type: string
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - dscp
+    L:
+      name: L
+      description: --flowlabel
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - L
+    Z:
+      name: Z
+      description: --zerocopy
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - Z
+    O:
+      name: O
+      description: --omit
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - O
+    T:
+      name: T
+      description: --title
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - T
+    extra-data:
+      name: extra-data
+      description: str
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - extra-data
+    get-server-output:
+      name: get-server-output
+      description: get
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - get-server-output
+    udp-counters-64bit:
+      name: udp-counters-64bit
+      description: use
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - udp-counters-64bit
+    repeating-payload:
+      name: repeating-payload
+      description: use
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - repeating-payload
+    username:
+      name: username
+      description: username
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - username
+    rsa-public-key-path:
+      name: rsa-public-key-path
+      description: path
+      type: boolean
+      required: false
+      default: null
+      choices: null
+      aliases:
+      - rsa-public-key-path
+  metadata:
+    version: '1.0'

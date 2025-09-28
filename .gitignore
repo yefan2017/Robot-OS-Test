@@ -1,0 +1,19 @@
+# Gauge - metadata dir
+.gauge
+.vscode
+.lh
+
+# Gauge - log files dir
+logs
+
+# Gauge - reports dir
+reports
+
+# Gauge - data dir
+data
+
+# Gauge - python compiled files
+*.pyc
+
+.env
+*.env

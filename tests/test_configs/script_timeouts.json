@@ -1,0 +1,9 @@
+{
+  "test_1.1_openamp.sh": 300,
+  "test_1.2_ipc_perf.sh": 180,
+  "test_1.3_ethercat_perf.sh": 240,
+  "test_1.4_fastdds_perf.sh": 300,
+  "test_1.5_linux_rt_perf.sh": 600,
+  "test_1.6_freertos_perf.sh": 480,
+  "test_1.7_ethercat_performance.sh": 360
+}

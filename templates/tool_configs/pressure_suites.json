@@ -1,0 +1,30 @@
+{
+  "wsl_pressure": {
+    "name": "WSL压力测试套件",
+    "description": "针对WSL Ubuntu 20.04的CPU和实时性能测试",
+    "commands": [
+      {
+        "id": "stress_ng",
+        "params": {
+          "workers": 4,
+          "method": "matrixprod",
+          "duration": 10
+        },
+        "completion_pattern": "completed",
+        "timeout": 20
+      },
+      {
+        "id": "cyclictest",
+        "params": {
+          "threads": 1,
+          "priority": 99,
+          "interval": 100,
+          "iterations": 1000,
+          "affinity": 0
+        },
+        "completion_pattern": "Max Latencies",
+        "timeout": 30
+      }
+    ]
+  }
+}

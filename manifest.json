@@ -1,0 +1,23 @@
+{
+  "Language": "python",
+  "Plugins": [
+    "html-report",
+    "screenshot",
+    "python"
+  ],
+  "PythonFiles": [
+    "connection/*.py",
+    "command/*.py",
+    "pressure_test/*.py",
+    "optimization/*.py",
+    "utils/*.py"
+  ],
+  "Env": {
+    "use_wsl": "false",
+    "target_ip": "",
+    "target_user": "",
+    "target_password": "",
+    "uart_port": "",
+    "uart_baud": ""
+  }
+}

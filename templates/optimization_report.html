@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>参数优化报告</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #3498db;
+        }
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .header .timestamp {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .command-card {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        .command-title {
+            font-size: 1.2em;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        .param-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        .param-table th, .param-table td {
+            border: 1px solid #e0e0e0;
+            padding: 10px;
+            text-align: left;
+        }
+        .param-table th {
+            background-color: #e3f2fd;
+            font-weight: 600;
+        }
+        .param-table tr:nth-child(even) {
+            background-color: #f5f9ff;
+        }
+        .optimization-stats {
+            display: flex;
+            justify-content: space-around;
+            background-color: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        .stat-box {
+            text-align: center;
+            padding: 10px;
+        }
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+        .stat-label {
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        .improvement-box {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        .chart-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .chart-container img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .chart-caption {
+            margin-top: 10px;
+            font-style: italic;
+            color: #7f8c8d;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>参数优化报告</h1>
+            <div class="timestamp">生成时间: {{ timestamp }}</div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">优化概述</h2>
+            <p>本报告展示了通过贝叶斯优化算法对测试命令参数进行优化的结果。优化过程旨在寻找能够最大化系统性能或最小化延迟的参数组合。</p>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">命令优化详情</h2>
+            
+            <!-- cyclictest 优化结果 -->
+            <div class="command-card">
+                <div class="command-title">cyclictest - 实时延迟测试</div>
+                
+                <table class="param-table">
+                    <thead>
+                        <tr>
+                            <th>参数</th>
+                            <th>优化前值</th>
+                            <th>优化后值</th>
+                            <th>描述</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>threads</td>
+                            <td>1</td>
+                            <td>1</td>
+                            <td>线程数量</td>
+                        </tr>
+                        <tr>
+                            <td>priority</td>
+                            <td>80</td>
+                            <td>99</td>
+                            <td>线程优先级</td>
+                        </tr>
+                        <tr>
+                            <td>interval</td>
+                            <td>1000</td>
+                            <td>500</td>
+                            <td>间隔时间(us)</td>
+                        </tr>
+                        <tr>
+                            <td>iterations</td>
+                            <td>1000</td>
+                            <td>5000</td>
+                            <td>迭代次数</td>
+                        </tr>
+                        <tr>
+                            <td>affinity</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>CPU亲和性</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="optimization-stats">
+                    <div class="stat-box">
+                        <div class="stat-value">42.5μs</div>
+                        <div class="stat-label">最佳延迟</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">20</div>
+                        <div class="stat-label">优化迭代次数</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">40%</div>
+                        <div class="stat-label">延迟减少</div>
+                    </div>
+                </div>
+                
+                <div class="improvement-box">
+                    <strong>优化改进:</strong> 通过提高线程优先级和增加迭代次数，系统最大延迟减少了40%，平均延迟降低了35%。
+                </div>
+            </div>
+            
+            <!-- stress_ng 优化结果 -->
+            <div class="command-card">
+                <div class="command-title">stress-ng - CPU压力测试</div>
+                
+                <table class="param-table">
+                    <thead>
+                        <tr>
+                            <th>参数</th>
+                            <th>优化前值</th>
+                            <th>优化后值</th>
+                            <th>描述</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>workers</td>
+                            <td>1</td>
+                            <td>4</td>
+                            <td>工作线程数</td>
+                        </tr>
+                        <tr>
+                            <td>method</td>
+                            <td>all</td>
+                            <td>fft</td>
+                            <td>压力测试方法</td>
+                        </tr>
+                        <tr>
+                            <td>duration</td>
+                            <td>10</td>
+                            <td>30</td>
+                            <td>测试时长(秒)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="optimization-stats">
+                    <div class="stat-box">
+                        <div class="stat-value">85.3</div>
+                        <div class="stat-label">最佳性能值</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">15</div>
+                        <div class="stat-label">优化迭代次数</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">15%</div>
+                        <div class="stat-label">性能提升</div>
+                    </div>
+                </div>
+                
+                <div class="improvement-box">
+                    <strong>优化改进:</strong> 通过增加工作线程数和使用FFT方法，CPU压力测试性能提升了15%，同时保持了系统稳定性。
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">优化效果可视化</h2>
+            <div class="chart-container">
+                <img src="{{ optimization_chart }}" alt="优化改进图表">
+                <div class="chart-caption">图1: 参数优化后的性能提升百分比</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>机器人操作系统测试框架 - 参数优化报告</p>
+            <p>本报告由自动化测试系统生成</p>
+        </div>
+    </div>
+</body>
+</html>

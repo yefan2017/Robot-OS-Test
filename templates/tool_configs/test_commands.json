@@ -1,0 +1,138 @@
+{
+  "cyclictest": {
+    "template": "cyclictest -t{threads} -p{priority} -i{interval} -l{iterations} -a{affinity}",
+    "formatted_params": {
+      "threads": {
+        "name": "threads",
+        "description": "number of threads",
+        "type": "integer",
+        "required": false,
+        "default": 1,
+        "choices": [1, 2, 4]
+      },
+      "priority": {
+        "name": "priority",
+        "description": "priority of highest prio thread",
+        "type": "integer",
+        "required": false,
+        "default": 80,
+        "choices": [80, 90, 99]
+      },
+      "interval": {
+        "name": "interval",
+        "description": "base interval of thread in us",
+        "type": "integer",
+        "required": false,
+        "default": 1000,
+        "choices": [100, 500, 1000]
+      },
+      "iterations": {
+        "name": "iterations",
+        "description": "number of loops",
+        "type": "integer",
+        "required": false,
+        "default": 1000,
+        "choices": [1000, 5000, 10000]
+      },
+      "affinity": {
+        "name": "affinity",
+        "description": "Run thread on processor #N",
+        "type": "integer",
+        "required": false,
+        "default": 0,
+        "choices": [0, 1, 2, 3]
+      }
+    },
+    "json_schema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "threads": {
+          "type": "integer",
+          "description": "number of threads",
+          "default": 1,
+          "enum": [1, 2, 4]
+        },
+        "priority": {
+          "type": "integer",
+          "description": "priority of highest prio thread",
+          "default": 80,
+          "enum": [80, 90, 99]
+        },
+        "interval": {
+          "type": "integer",
+          "description": "base interval of thread in us",
+          "default": 1000,
+          "enum": [100, 500, 1000]
+        },
+        "iterations": {
+          "type": "integer",
+          "description": "number of loops",
+          "default": 1000,
+          "enum": [1000, 5000, 10000]
+        },
+        "affinity": {
+          "type": "integer",
+          "description": "Run thread on processor #N",
+          "default": 0,
+          "enum": [0, 1, 2, 3]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "stress_ng": {
+    "template": "stress-ng --cpu {workers} --cpu-method {method} --timeout {duration} --metrics-brief",
+    "formatted_params": {
+      "workers": {
+        "name": "workers",
+        "description": "number of CPU workers",
+        "type": "integer",
+        "required": false,
+        "default": 1,
+        "choices": [1, 2, 4, 8]
+      },
+      "method": {
+        "name": "method",
+        "description": "CPU stress method",
+        "type": "enum",
+        "required": false,
+        "default": "all",
+        "choices": ["all", "matrixprod", "fft"]
+      },
+      "duration": {
+        "name": "duration",
+        "description": "test duration in seconds",
+        "type": "integer",
+        "required": false,
+        "default": 10,
+        "choices": [10, 30, 60]
+      }
+    },
+    "json_schema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "workers": {
+          "type": "integer",
+          "description": "number of CPU workers",
+          "default": 1,
+          "enum": [1, 2, 4, 8]
+        },
+        "method": {
+          "type": "string",
+          "description": "CPU stress method",
+          "default": "all",
+          "enum": ["all", "matrixprod", "fft"]
+        },
+        "duration": {
+          "type": "integer",
+          "description": "test duration in seconds",
+          "default": 10,
+          "enum": [10, 30, 60]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
