@@ -304,6 +304,42 @@ graph TD
 
 #### 容器化扩展
 
+## VS Code Remote Containers 模式 (推荐用于开发)
+
+使用VS Code Remote Containers插件进行无缝开发和测试，提供优化的容器环境。
+
+### 快速开始
+
+```bash
+# 安装VS Code Remote Containers扩展
+# 在VS Code中打开项目并使用"Reopen in Container"
+# 直接在容器中测试RT性能:
+sudo cyclictest --duration=5 --priority=80 --interval=1000 --histogram=100
+```
+
+### 优化特性
+
+- **一键容器环境**: 优化的Docker镜像，最小化包依赖
+- **完整工具链**: 预装所有RT测试工具 (cyclictest, stress-ng, perf)
+- **VS Code集成**: 完整的IDE支持，调试和代码导航
+- **实时测试**: 直接在容器中执行命令并捕获stdout
+- **环境一致性**: 跨系统一致的开发环境
+
+### 技术细节
+
+**优化的Docker镜像特点:**
+- 最小化Python包依赖，仅包含核心测试所需
+- 使用uv进行快速Python包管理
+- 预装RT测试工具套件
+- 支持实时调度和性能分析
+- 包含Gauge测试框架
+
+**核心包列表:**
+```txt
+paramiko, scp, pyserial, getgauge, python-dotenv, 
+pyyaml, Jinja2, matplotlib
+```
+
 ## Docker Container 模式
 
 使用Docker Compose运行隔离的Linux RT性能测试环境，提供可重复、一致的测试执行。
@@ -379,9 +415,9 @@ graph TB
 ```mermaid
 graph TD
     A[测试入口1: run_gauge.sh] --> B[Gauge specs规范]
-    A --> C[Docker Container模式]
+    A --> C[VS Code Remote Containers]
     B --> D[Step_impl实现]
-    C --> E[Containerized Testing]
+    C --> E[Optimized Container Testing]
     D --> F[核心模块]
     E --> F
     F --> G[连接管理]
@@ -397,20 +433,26 @@ graph TD
     P[测试入口2: run_demo.py] --> F
     P ---> Q[remote shell]
     Q ---> O
-    R[测试入口3: Docker Compose] --> E
+    R[测试入口3: Docker Compose] --> S[Containerized Testing]
+    S --> F
 ```
 
 ### 文件结构更新
 
 ```txt
 robot-os-test/
+├── .devcontainer/               # VS Code Remote Containers配置
+│   └── devcontainer.json        # 容器开发环境配置
 ├── docker/                      # Docker容器化配置
 │   ├── docker-compose.yml       # 多服务配置
+│   ├── Dockerfile.dev-optimized # 优化的开发镜像
+│   ├── requirements-minimal.txt # 最小化Python依赖
 │   ├── Dockerfile.rt-perf       # RT性能测试镜像
 │   ├── Dockerfile.gauge         # Gauge测试运行器
 │   ├── Dockerfile.demo          # 演示报告生成器
 │   ├── Dockerfile.dev           # 开发环境
 │   ├── README.md                # 使用文档
+│   ├── VSCODE_REMOTE_CONTAINERS.md # VS Code容器指南
 │   └── run-tests.sh            # 辅助脚本
 ├── doc/develop/                 # 技术文档
 │   ├── docker-compose-setup.md  # 详细技术文档
@@ -420,11 +462,12 @@ robot-os-test/
 
 ### 使用场景
 
-1. **快速测试执行**: `./run-tests.sh run rt-perf`
-2. **开发调试**: `docker-compose up dev-environment` (访问 localhost:8080)
-3. **规范测试**: `./run-tests.sh run gauge`
-4. **结果分析**: `./run-tests.sh run demo`
-5. **持续集成**: 可集成到CI/CD流水线中
+1. **快速开发测试**: VS Code Remote Containers (推荐)
+2. **快速测试执行**: `./run-tests.sh run rt-perf`
+3. **开发调试**: `docker-compose up dev-environment` (访问 localhost:8080)
+4. **规范测试**: `./run-tests.sh run gauge`
+5. **结果分析**: `./run-tests.sh run demo`
+6. **持续集成**: 可集成到CI/CD流水线中
 
 ### 技术特性
 

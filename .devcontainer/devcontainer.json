@@ -1,0 +1,37 @@
+{
+    "name": "Robot OS Test Development",
+    "build": {
+        "dockerfile": "../docker/Dockerfile.dev-optimized",
+        "context": ".."
+    },
+    "runArgs": [
+        "--privileged",
+        "--cap-add=SYS_ADMIN",
+        "--cap-add=SYS_PTRACE", 
+        "--cap-add=SYS_NICE",
+        "--security-opt=seccomp=unconfined",
+        "--security-opt=apparmor=unconfined"
+    ],
+    "mounts": [
+        "source=/lib/modules,target=/lib/modules,type=bind,readonly",
+        "source=/sys/kernel/debug,target=/sys/kernel/debug,type=bind"
+    ],
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "getgauge.gauge",
+                "ms-vscode.makefile-tools",
+                "ms-vscode.cpptools"
+            ],
+            "settings": {
+                "terminal.integrated.shell.linux": "/bin/bash",
+                "python.pythonPath": "/usr/bin/python3",
+                "python.analysis.extraPaths": ["/app"]
+            }
+        }
+    },
+    "postCreateCommand": "echo 'Development environment ready for RT testing'",
+    "remoteUser": "developer"
+}

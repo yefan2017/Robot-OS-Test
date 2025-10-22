@@ -1,162 +1,216 @@
-# Docker Setup for Linux RT Performance Testing
+# Docker Setup for Robot OS Test
 
-This directory contains Docker Compose configurations for running Linux Real-Time performance tests in isolated containers.
+## Overview
+
+This directory contains Docker configurations for running Linux Real-Time performance tests in isolated, reproducible environments. The setup includes optimized Docker images and VS Code Remote Containers integration.
+
+$ docker images | grep robot-os-test-dev
+robot-os-test-dev   latest    64ff3d892ebf   11 minutes ago   895MB
 
 ## Quick Start
 
-### Prerequisites
-- Docker Engine 20.10+
-- Docker Compose 2.0+
-- At least 2GB RAM available for containers
-
-### Running Tests
-
-1. **Run the main Linux RT performance test:**
-   ```bash
-   docker-compose up linux-rt-perf
-   ```
-
-2. **Run the alternative test script:**
-   ```bash
-   docker-compose up linux-rt-performance
-   ```
-
-3. **Run Gauge tests:**
-   ```bash
-   docker-compose up gauge-runner
-   ```
-
-4. **Run demo with existing results:**
-   ```bash
-   docker-compose up demo-runner
-   ```
-
-5. **Start development environment:**
-   ```bash
-   docker-compose up dev-environment
-   ```
-
-## Service Descriptions
-
-### linux-rt-perf
-- Runs the main test script: `scripts/test_1.5_linux_rt_perf.sh`
-- Includes full RT tool suite (cyclictest, stress-ng, perf, etc.)
-- Generates flame graphs and detailed performance reports
-- Results saved to `../reports/` directory
-
-### linux-rt-performance
-- Runs the alternative test script: `scripts/linux-rt-performance.sh`
-- Focuses on comprehensive system monitoring
-- Results saved to `../reports/` directory
-
-### gauge-runner
-- Executes Gauge specifications for Linux RT performance
-- Generates HTML reports
-- Depends on linux-rt-perf service
-
-### demo-runner
-- Processes existing test results without remote execution
-- Generates demo reports and visualizations
-- Useful for analyzing previously collected data
-
-### dev-environment
-- Interactive development environment
-- Includes all development tools and RT testing utilities
-- Mounts the entire project for live development
-- Accessible via bash shell
-
-## Configuration
-
-### Environment Variables
-- `FLAMEGRAPH_DIR`: Path to FlameGraph tools (default: `/app/FlameGraph`)
-- `DEMO_MODE`: Enable/disable demo mode for run_demo.py
-- `PYTHONPATH`: Python module search path
-
-### Volume Mounts
-- `../scripts`: Test scripts (read-only)
-- `../reports`: Test results and reports (read-write)
-- `../specs`: Gauge specifications (read-only)
-- `/lib/modules`: Kernel modules (read-only)
-- `/sys/kernel/debug`: Kernel debug filesystem (read-write)
-
-### Security Configuration
-Services requiring RT tools run with:
-- `privileged: true` for full system access
-- `cap_add: SYS_ADMIN, SYS_PTRACE, SYS_NICE` for specific capabilities
-- `security_opt: seccomp:unconfined` for performance monitoring
-
-## Building Images
-
-To build all images:
+### Option 1: VS Code Remote Containers (Recommended)
 ```bash
-docker-compose build
+# Install VS Code Remote Containers extension
+# Open project in VS Code and use "Reopen in Container"
+# Test RT performance directly in container:
+sudo cyclictest --duration=5 --priority=80 --interval=1000 --histogram=100
 ```
 
-To build specific services:
+### Option 2: Direct Docker Build and Run
 ```bash
-docker-compose build linux-rt-perf
-docker-compose build gauge-runner
-docker-compose build demo-runner
-docker-compose build dev-environment
+# Build the optimized Docker image
+docker build -f docker/Dockerfile.dev-optimized -t robot-os-test-dev:latest .
+
+# Run RT performance test (note: requires root user for RT scheduling)
+docker run --rm -it --privileged --cap-add=SYS_ADMIN --cap-add=SYS_PTRACE --cap-add=SYS_NICE --user root robot-os-test-dev:latest cyclictest --duration=5 --priority=80 --interval=1000 --histogram=100
 ```
 
-## Useful Commands
-
-### View logs
-```bash
-docker-compose logs linux-rt-perf
-docker-compose logs -f gauge-runner  # Follow logs
+**Note**: Without `--user root`, you'll see:
+```
+Unable to change scheduling policy!
+Probably missing capabilities, either run as root or increase RLIMIT_RTPRIO limits.
 ```
 
-### Clean up
+### Option 3: Docker Compose Services
 ```bash
-docker-compose down  # Stop and remove containers
-docker-compose down -v  # Also remove volumes
-docker system prune  # Clean up unused Docker resources
-```
+# Navigate to docker directory
+cd docker
 
-### Interactive access
-```bash
-# Access running container
-docker exec -it linux-rt-perf-test /bin/bash
+# Run main RT performance test
+./run-tests.sh run rt-perf
+
+# Run Gauge specifications in container
+./run-tests.sh run gauge
 
 # Start development environment
-docker-compose run --rm dev-environment
+./run-tests.sh run dev
+```
+
+## Optimized Docker Image: robot-os-test-dev
+
+### Build Success Summary
+
+The optimized Docker image `robot-os-test-dev:latest` has been successfully built with the following improvements:
+
+**✅ Build Status: SUCCESS**
+- **Build Time**: ~233 seconds (optimized from previous failures)
+- **Image Size**: Optimized with minimal dependencies
+- **Network Issues**: Resolved with proper timeout handling
+- **Package Management**: Using uv for faster Python package installation
+
+### Key Optimizations
+
+1. **Minimal Python Dependencies**:
+   - Reduced from 14+ packages to 8 core packages
+   - Removed unnecessary development tools (Jupyter, pytest, etc.)
+   - Kept only essential testing and reporting packages
+
+2. **Fixed Build Issues**:
+   - Added `unzip` dependency for Gauge installation
+   - Removed unsupported uv flags (`--retries`, `--timeout`)
+   - Proper environment variable configuration
+
+3. **Enhanced Toolchain**:
+   - Pre-installed RT testing tools (cyclictest, stress-ng, perf)
+   - Gauge framework with Python plugin
+   - FlameGraph for performance analysis
+   - Complete development environment
+
+### Core Package List
+
+```txt
+paramiko>=3.5.0      # SSH connections
+scp>=0.15.0          # Secure file transfer
+pyserial>=3.5        # UART connections
+getgauge>=0.4.9      # Testing framework
+python-dotenv>=1.0.0 # Environment configuration
+pyyaml>=6.0          # YAML config parsing
+Jinja2>=3.1.2        # HTML report generation
+matplotlib>=3.7.1    # Data visualization
+```
+
+### Available Services
+
+| Service | Purpose | Key Tools | Dependencies |
+|---------|---------|-----------|--------------|
+| **linux-rt-perf** | Primary RT testing | cyclictest, stress-ng, perf, pip_stress | Kernel modules, debugfs |
+| **gauge-runner** | Gauge specification execution | Gauge framework, Python | linux-rt-perf |
+| **demo-runner** | Report generation | matplotlib, Jinja2 | Existing results |
+| **dev-environment** | Development environment | Jupyter, editor, debug tools | All project code |
+
+## VS Code Remote Containers Integration
+
+### Configuration
+- **Devcontainer**: `.devcontainer/devcontainer.json`
+- **Optimized Dockerfile**: `Dockerfile.dev-optimized`
+- **Privileged Access**: Full RT scheduling capabilities
+- **VS Code Extensions**: Python, Gauge, debugging tools
+
+### Benefits
+- One-click container environment setup
+- Full IDE integration with debugging
+- Real-time testing with stdout capture
+- Consistent environment across systems
+
+## File Structure
+
+```
+docker/
+├── docker-compose.yml              # Multi-service configuration
+├── Dockerfile.dev-optimized        # Optimized development image ✅
+├── requirements-minimal.txt        # Minimal Python dependencies ✅
+├── Dockerfile.rt-perf              # RT performance testing image
+├── Dockerfile.gauge                # Gauge test runner
+├── Dockerfile.demo                 # Demo report generator
+├── Dockerfile.dev                  # Development environment
+├── run-tests.sh                    # Helper script
+├── VSCODE_REMOTE_CONTAINERS.md     # VS Code containers guide ✅
+└── README.md                       # This file
+```
+
+## Testing Workflow
+
+### Basic RT Performance Test
+```bash
+# Run cyclictest with real-time scheduling
+sudo cyclictest --duration=10 --priority=99 --interval=1000 --histogram=100
+```
+
+### Stress Test with Monitoring
+```bash
+# Start stress test
+stress-ng --cpu 4 --io 2 --vm 1 --timeout 30s &
+
+# Monitor during stress
+sudo cyclictest --duration=30 --priority=80 --interval=1000
+```
+
+### Gauge Specification Tests
+```bash
+# Run all Gauge tests
+gauge run specs/
+
+# Run specific RT performance test
+gauge run specs/1_5_linux_rt_performance.spec
 ```
 
 ## Troubleshooting
 
-### Permission Issues
-If you encounter permission issues with mounted volumes:
+### Common Issues
+
+**Permission Issues:**
 ```bash
-sudo chown -R $USER:$USER ../reports
+# If RT scheduling fails, run as root
+sudo cyclictest --duration=5 --priority=80 --interval=1000
 ```
 
-### Performance Monitoring
-For accurate performance measurements, ensure:
-- Host system has real-time kernel installed
-- Containers have sufficient CPU and memory resources
-- No other heavy processes are running on the host
+**Container Build Issues:**
+- Ensure Docker is running
+- Check available disk space
+- Verify network connectivity for package downloads
 
-### Tool Availability
-Some RT tools require specific kernel configurations:
-- `perf` requires kernel debugging symbols
-- `cyclictest` requires real-time kernel patches
-- `pip_stress` may need to be built from source
-
-## File Structure
-```
-docker/
-├── docker-compose.yml          # Main compose configuration
-├── Dockerfile.rt-perf          # RT performance testing image
-├── Dockerfile.gauge            # Gauge test runner image
-├── Dockerfile.demo             # Demo runner image
-├── Dockerfile.dev              # Development environment image
-└── README.md                   # This file
+**Performance Counters:**
+```bash
+# Enable perf in container
+echo 1 | sudo tee /proc/sys/kernel/perf_event_paranoid
 ```
 
-## Notes
-- Test results are saved to the host's `reports/` directory
-- Flame graphs and performance data are generated automatically
-- The development environment includes Jupyter for interactive analysis
-- All services use non-root users where possible for security
+### Debug Commands
+
+```bash
+# Check service status
+docker-compose ps
+
+# View logs
+docker-compose logs linux-rt-perf
+
+# Resource monitoring
+docker stats
+
+# Interactive debugging
+docker-compose run --rm dev-environment
+```
+
+## Performance Metrics
+
+The container environment supports comprehensive RT performance testing:
+
+- **Interrupt Latency**: Target ≤ 150μs
+- **Scheduling Latency**: Target ≤ 50μs
+- **Priority Inversion**: Target ≤ 150μs
+- **IPC Message Latency**: Target ≤ 200μs
+
+## Next Steps
+
+1. **Start with VS Code Remote Containers** for seamless development
+2. **Explore the test scripts** in the `scripts/` directory
+3. **Run the demo test suite**: `python run_demo.py --remote-shell --wsl`
+4. **Generate performance reports** using the built-in reporting tools
+5. **Customize test parameters** in the configuration files
+
+---
+
+*Last Updated: 2025-01-22*  
+*Version: 2.0 (Optimized Build)*  
+*Maintainer: Development Team*

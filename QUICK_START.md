@@ -34,7 +34,25 @@ This project provides comprehensive Linux Real-Time performance testing with mul
 
 ## Testing Modes
 
-### 1. Gauge Test Mode (Recommended for Development)
+### 1. VS Code Remote Containers Mode (Recommended for Development)
+
+**Use Case:** Seamless development and testing with VS Code integration
+
+```bash
+# Install VS Code Remote Containers extension
+# Open project in VS Code and use "Reopen in Container"
+# Test RT performance directly in container:
+sudo cyclictest --duration=5 --priority=80 --interval=1000 --histogram=100
+```
+
+**Features:**
+- One-click container environment setup
+- Full VS Code IDE integration with debugging
+- Pre-installed RT testing tools (cyclictest, stress-ng, perf)
+- Real-time testing with stdout capture
+- Consistent environment across systems
+
+### 2. Gauge Test Mode (Specification-Driven Testing)
 
 **Use Case:** Structured testing with specification-driven approach
 
@@ -58,7 +76,7 @@ gauge run specs/1_5_linux_rt_performance.spec
 - Dynamic command execution
 - HTML/MD/PDF report generation
 
-### 2. Remote Shell Mode (WSL/SSH Testing)
+### 3. Remote Shell Mode (WSL/SSH Testing)
 
 **Use Case:** Testing on remote systems or WSL environments
 
@@ -76,7 +94,7 @@ python run_demo.py --remote-shell --ssh --target-ip <IP> --target-user <USER>
 - System monitoring during tests
 - Comprehensive result packaging
 
-### 3. Docker Container Mode (Isolated Testing)
+### 4. Docker Container Mode (Isolated Testing)
 
 **Use Case:** Consistent, reproducible testing environments
 

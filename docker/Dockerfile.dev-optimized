@@ -1,0 +1,87 @@
+# Optimized Dockerfile for RT Performance Testing
+FROM ubuntu:20.04
+
+# Set environment variables to avoid interactive prompts
+ENV DEBIAN_FRONTEND=noninteractive
+ENV TZ=Asia/Hong_Kong
+ENV UV_HTTP_TIMEOUT=120
+
+# Install system dependencies and RT testing tools
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    git \
+    wget \
+    curl \
+    unzip \
+    python3 \
+    python3-pip \
+    python3-dev \
+    sudo \
+    kmod \
+    pkg-config \
+    libssl-dev \
+    libelf-dev \
+    rt-tests \
+    stress-ng \
+    linux-tools-common \
+    strace \
+    ltrace \
+    hwloc \
+    numactl \
+    iperf3 \
+    net-tools \
+    iputils-ping \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install uv for faster Python package management with retry
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh && \
+    echo 'export PATH="/root/.local/bin:$PATH"' >> /root/.bashrc
+
+# Copy minimal requirements first for better caching
+COPY docker/requirements-minimal.txt /tmp/requirements.txt
+
+# Install Python dependencies
+RUN /root/.local/bin/uv pip install --system \
+    -r /tmp/requirements.txt && \
+    rm /tmp/requirements.txt
+
+# Install Gauge for testing
+RUN curl -SsL https://downloads.gauge.org/stable | sh && \
+    gauge install python && \
+    gauge install html-report
+
+# Clone FlameGraph for performance analysis
+RUN git clone https://github.com/brendangregg/FlameGraph.git /app/FlameGraph && \
+    chmod +x /app/FlameGraph/*.pl
+
+# Create app directory and set permissions
+RUN mkdir -p /app && \
+    chmod 755 /app
+
+# Set working directory
+WORKDIR /app
+
+# Copy project files
+COPY . /app/
+
+# Set up Python path
+ENV PYTHONPATH=/app
+
+# Create development user with sudo access
+RUN useradd -m -s /bin/bash developer && \
+    echo "developer ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers && \
+    chown -R developer:developer /app
+
+USER developer
+
+# Set up bashrc for development
+RUN echo 'export PS1="\[\033[1;32m\]\u@rt-dev\[\033[0m\]:\[\033[1;34m\]\w\[\033[0m\]\$ "' >> ~/.bashrc && \
+    echo 'alias ll="ls -la"' >> ~/.bashrc && \
+    echo 'alias python="python3"' >> ~/.bashrc
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD python3 -c "import sys; sys.exit(0)" || exit 1
+
+# Default command (interactive shell)
+CMD ["/bin/bash"]
