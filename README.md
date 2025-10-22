@@ -304,6 +304,136 @@ graph TD
 
 #### 容器化扩展
 
+## Docker Container 模式
+
+使用Docker Compose运行隔离的Linux RT性能测试环境，提供可重复、一致的测试执行。
+
+### 快速开始
+
+```bash
+# 进入docker目录
+cd docker
+
+# 运行主Linux RT性能测试
+./run-tests.sh run rt-perf
+
+# 运行Gauge规范测试
+./run-tests.sh run gauge
+
+# 启动开发环境
+./run-tests.sh run dev
+```
+
+### 服务架构
+
+```mermaid
+graph TB
+    A[Docker Compose] --> B[linux-rt-perf]
+    A --> C[linux-rt-performance]
+    A --> D[gauge-runner]
+    A --> E[demo-runner]
+    A --> F[dev-environment]
+    
+    B --> G[RT Tools Suite]
+    C --> H[System Monitoring]
+    D --> I[Gauge Framework]
+    E --> J[Report Generation]
+    F --> K[Development Tools]
+    
+    G --> L[cyclictest]
+    G --> M[stress-ng]
+    G --> N[perf]
+    G --> O[pip_stress]
+    
+    I --> P[Spec Execution]
+    I --> Q[HTML Reports]
+    
+    J --> R[Data Analysis]
+    J --> S[Visualization]
+    
+    K --> T[Jupyter]
+    K --> U[Code Editor]
+    K --> V[Debug Tools]
+```
+
+### 可用服务
+
+| 服务 | 用途 | 关键工具 | 依赖 |
+|------|------|----------|------|
+| **linux-rt-perf** | 主要RT性能测试 | cyclictest, stress-ng, perf, pip_stress | 内核模块, debugfs |
+| **linux-rt-performance** | 替代测试脚本 | 扩展监控工具 | 内核模块 |
+| **gauge-runner** | 规范测试 | Gauge框架, Python | linux-rt-perf |
+| **demo-runner** | 报告生成 | matplotlib, Jinja2 | 现有结果 |
+| **dev-environment** | 开发环境 | Jupyter, 编辑器, 调试工具 | 所有项目代码 |
+
+### 集成优势
+
+- **环境隔离**: 每个测试在独立的容器中运行
+- **工具一致性**: 预装所有RT测试工具
+- **结果可重复**: 相同的环境配置确保结果一致性
+- **开发友好**: 实时开发环境支持代码修改和调试
+- **安全执行**: 最小权限模型和网络隔离
+
+### 与现有工作流集成
+
+```mermaid
+graph TD
+    A[测试入口1: run_gauge.sh] --> B[Gauge specs规范]
+    A --> C[Docker Container模式]
+    B --> D[Step_impl实现]
+    C --> E[Containerized Testing]
+    D --> F[核心模块]
+    E --> F
+    F --> G[连接管理]
+    F --> H[命令执行]
+    F --> I[工具参数管理]
+    F --> J[压力参数测试]
+    F --> K[参数优化器]
+    F --> L[报告生成]
+    L --> M[HTML /MD /PDF]
+    L --> N[图表生成]
+    L <--> O[数据管理]
+    N <--> O
+    P[测试入口2: run_demo.py] --> F
+    P ---> Q[remote shell]
+    Q ---> O
+    R[测试入口3: Docker Compose] --> E
+```
+
+### 文件结构更新
+
+```txt
+robot-os-test/
+├── docker/                      # Docker容器化配置
+│   ├── docker-compose.yml       # 多服务配置
+│   ├── Dockerfile.rt-perf       # RT性能测试镜像
+│   ├── Dockerfile.gauge         # Gauge测试运行器
+│   ├── Dockerfile.demo          # 演示报告生成器
+│   ├── Dockerfile.dev           # 开发环境
+│   ├── README.md                # 使用文档
+│   └── run-tests.sh            # 辅助脚本
+├── doc/develop/                 # 技术文档
+│   ├── docker-compose-setup.md  # 详细技术文档
+│   └── docker-setup-summary.md  # 快速参考
+├── ... [原有文件结构保持不变]
+```
+
+### 使用场景
+
+1. **快速测试执行**: `./run-tests.sh run rt-perf`
+2. **开发调试**: `docker-compose up dev-environment` (访问 localhost:8080)
+3. **规范测试**: `./run-tests.sh run gauge`
+4. **结果分析**: `./run-tests.sh run demo`
+5. **持续集成**: 可集成到CI/CD流水线中
+
+### 技术特性
+
+- **安全架构**: 最小权限模型，非root用户执行
+- **性能优化**: 完整的RT工具链，FlameGraph支持
+- **网络隔离**: 内部网络，选择性端口暴露
+- **卷策略**: 脚本只读挂载，结果可写挂载
+- **健康监控**: 所有服务包含健康检查
+
 
 ## 项目模块视角
 

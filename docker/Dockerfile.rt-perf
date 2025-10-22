@@ -1,0 +1,98 @@
+# Dockerfile for Linux RT Performance Testing
+FROM ubuntu:20.04
+
+# Set environment variables to avoid interactive prompts
+ENV DEBIAN_FRONTEND=noninteractive
+ENV TZ=Asia/Hong_Kong
+
+# Install system dependencies and RT testing tools
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    git \
+    wget \
+    curl \
+    python3 \
+    python3-pip \
+    python3-dev \
+    sudo \
+    kmod \
+    pkg-config \
+    libssl-dev \
+    libelf-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install RT testing tools
+RUN apt-get update && apt-get install -y \
+    rt-tests \
+    stress-ng \
+    linux-tools-common \
+    linux-tools-generic \
+    linux-cloud-tools-generic \
+    perf \
+    strace \
+    ltrace \
+    hwloc \
+    numactl \
+    iperf3 \
+    net-tools \
+    iputils-ping \
+    dnsutils \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies
+COPY requirements.txt /tmp/requirements.txt
+RUN pip3 install --no-cache-dir -r /tmp/requirements.txt && \
+    rm /tmp/requirements.txt
+
+# Install pip_stress (if available in repositories or build from source)
+RUN apt-get update && apt-get install -y \
+    libc6-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Clone and build pip_stress from source if not available
+RUN git clone https://github.com/linux-test-project/ltp.git /tmp/ltp && \
+    cd /tmp/ltp && \
+    make autotools && \
+    ./configure && \
+    make -C testcases/kernel/controllers/cpuacct && \
+    cp testcases/kernel/controllers/cpuacct/pip_stress /usr/local/bin/ && \
+    rm -rf /tmp/ltp
+
+# Install hackbench if not available
+RUN if ! command -v hackbench > /dev/null 2>&1; then \
+        apt-get update && apt-get install -y \
+        linux-tools-common \
+        linux-tools-generic \
+        && rm -rf /var/lib/apt/lists/*; \
+    fi
+
+# Clone and setup FlameGraph for performance analysis
+RUN git clone https://github.com/brendangregg/FlameGraph.git /app/FlameGraph && \
+    chmod +x /app/FlameGraph/*.pl
+
+# Create app directory and set permissions
+RUN mkdir -p /app && \
+    chmod 755 /app
+
+# Set working directory
+WORKDIR /app
+
+# Copy project files (will be mounted via volumes, but this ensures structure)
+COPY . /app/
+
+# Set up Python path
+ENV PYTHONPATH=/app
+
+# Create non-root user for security (but allow sudo for RT tools)
+RUN useradd -m -s /bin/bash tester && \
+    echo "tester ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers
+
+# Switch to non-root user
+USER tester
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD ps aux | grep cyclictest || exit 1
+
+# Default command (can be overridden in docker-compose)
+CMD ["/bin/bash"]

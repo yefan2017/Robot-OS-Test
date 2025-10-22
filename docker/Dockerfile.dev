@@ -1,0 +1,110 @@
+# Dockerfile for Development Environment
+FROM ubuntu:20.04
+
+# Set environment variables to avoid interactive prompts
+ENV DEBIAN_FRONTEND=noninteractive
+ENV TZ=Asia/Hong_Kong
+
+# Install system dependencies and development tools
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    git \
+    wget \
+    curl \
+    vim \
+    nano \
+    htop \
+    tree \
+    python3 \
+    python3-pip \
+    python3-dev \
+    python3-venv \
+    sudo \
+    kmod \
+    pkg-config \
+    libssl-dev \
+    libelf-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install RT testing tools for development
+RUN apt-get update && apt-get install -y \
+    rt-tests \
+    stress-ng \
+    linux-tools-common \
+    linux-tools-generic \
+    linux-cloud-tools-generic \
+    perf \
+    strace \
+    ltrace \
+    hwloc \
+    numactl \
+    iperf3 \
+    net-tools \
+    iputils-ping \
+    dnsutils \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies
+COPY requirements.txt /tmp/requirements.txt
+RUN pip3 install --no-cache-dir -r /tmp/requirements.txt && \
+    rm /tmp/requirements.txt
+
+# Install development Python packages
+RUN pip3 install --no-cache-dir \
+    matplotlib \
+    jinja2 \
+    numpy \
+    scipy \
+    pandas \
+    requests \
+    beautifulsoup4 \
+    jupyter \
+    jupyterlab \
+    ipython \
+    pylint \
+    autopep8 \
+    black \
+    pytest \
+    pytest-cov
+
+# Install Gauge for development
+RUN curl -SsL https://downloads.gauge.org/stable | sh && \
+    gauge install python && \
+    gauge install html-report
+
+# Clone and setup FlameGraph for performance analysis
+RUN git clone https://github.com/brendangregg/FlameGraph.git /app/FlameGraph && \
+    chmod +x /app/FlameGraph/*.pl
+
+# Create app directory and set permissions
+RUN mkdir -p /app && \
+    chmod 755 /app
+
+# Set working directory
+WORKDIR /app
+
+# Copy project files
+COPY . /app/
+
+# Set up Python path
+ENV PYTHONPATH=/app
+
+# Create development user with sudo access
+RUN useradd -m -s /bin/bash developer && \
+    echo "developer ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers && \
+    chown -R developer:developer /app
+
+USER developer
+
+# Set up bashrc for development
+RUN echo 'export PS1="\[\033[1;32m\]\u@rt-dev\[\033[0m\]:\[\033[1;34m\]\w\[\033[0m\]\$ "' >> ~/.bashrc && \
+    echo 'alias ll="ls -la"' >> ~/.bashrc && \
+    echo 'alias pytest="python3 -m pytest"' >> ~/.bashrc && \
+    echo 'alias python="python3"' >> ~/.bashrc
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD python3 -c "import sys; sys.exit(0)" || exit 1
+
+# Default command (interactive shell)
+CMD ["/bin/bash"]

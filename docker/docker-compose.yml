@@ -1,0 +1,135 @@
+version: '3.8'
+
+services:
+  # Base Linux RT performance testing service
+  linux-rt-perf:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.rt-perf
+    container_name: linux-rt-perf-test
+    privileged: true  # Required for cyclictest, perf, and real-time scheduling
+    cap_add:
+      - SYS_ADMIN
+      - SYS_PTRACE
+      - SYS_NICE
+      - IPC_LOCK
+    security_opt:
+      - seccomp:unconfined
+      - apparmor:unconfined
+    volumes:
+      - ../scripts:/app/scripts:ro
+      - ../reports:/app/reports
+      - ../specs:/app/specs:ro
+      - ../step_impl:/app/step_impl:ro
+      - ../templates:/app/templates:ro
+      - ../utils:/app/utils:ro
+      - ../param_management:/app/param_management:ro
+      - ../command:/app/command:ro
+      - ../connection:/app/connection:ro
+      - ../optimization:/app/optimization:ro
+      - ../pressure_test:/app/pressure_test:ro
+      - ../tests:/app/tests:ro
+      - /lib/modules:/lib/modules:ro
+      - /sys/kernel/debug:/sys/kernel/debug:rw
+    working_dir: /app
+    environment:
+      - FLAMEGRAPH_DIR=/app/FlameGraph
+      - DEMO_MODE=false
+      - PYTHONPATH=/app
+    command: ["/app/scripts/test_1.5_linux_rt_perf.sh"]
+    restart: "no"
+    tty: true
+    stdin_open: true
+
+  # Alternative test script runner
+  linux-rt-performance:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.rt-perf
+    container_name: linux-rt-performance-test
+    privileged: true
+    cap_add:
+      - SYS_ADMIN
+      - SYS_PTRACE
+      - SYS_NICE
+    security_opt:
+      - seccomp:unconfined
+    volumes:
+      - ../scripts:/app/scripts:ro
+      - ../reports:/app/reports
+      - /lib/modules:/lib/modules:ro
+    working_dir: /app
+    command: ["/app/scripts/linux-rt-performance.sh"]
+    restart: "no"
+
+  # Gauge test runner service
+  gauge-runner:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.gauge
+    container_name: gauge-test-runner
+    volumes:
+      - ../specs:/app/specs:ro
+      - ../step_impl:/app/step_impl:ro
+      - ../reports:/app/reports
+      - ../env:/app/env:ro
+      - ../templates:/app/templates:ro
+      - ../utils:/app/utils:ro
+    working_dir: /app
+    environment:
+      - PYTHONPATH=/app
+    command: ["gauge", "run", "specs/1_5_linux_rt_performance.spec"]
+    depends_on:
+      - linux-rt-perf
+    restart: "no"
+
+  # Demo runner service
+  demo-runner:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.demo
+    container_name: demo-test-runner
+    volumes:
+      - ..:/app
+    working_dir: /app
+    environment:
+      - PYTHONPATH=/app
+      - DEMO_MODE=true
+    command: ["python", "run_demo.py", "--report-only"]
+    depends_on:
+      - linux-rt-perf
+    restart: "no"
+
+  # Development environment with all tools
+  dev-environment:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dev
+    container_name: rt-test-dev
+    privileged: true
+    cap_add:
+      - SYS_ADMIN
+      - SYS_PTRACE
+      - SYS_NICE
+    security_opt:
+      - seccomp:unconfined
+    volumes:
+      - ..:/app
+      - /lib/modules:/lib/modules:ro
+    working_dir: /app
+    environment:
+      - PYTHONPATH=/app
+      - FLAMEGRAPH_DIR=/app/FlameGraph
+    ports:
+      - "8080:8080"  # For web reports
+    tty: true
+    stdin_open: true
+    command: ["/bin/bash"]
+
+networks:
+  default:
+    name: rt-test-network
+
+volumes:
+  test-results:
+    driver: local
