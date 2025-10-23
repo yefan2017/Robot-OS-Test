@@ -1,7 +1,7 @@
 [project]
 name = "robot-os-test"
 version = "0.1.0"
-description = "Add your description here"
+description = "Demo"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.12"
 dependencies = []

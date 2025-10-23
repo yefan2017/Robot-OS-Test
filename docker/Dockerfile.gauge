@@ -15,7 +15,12 @@ RUN apt-get update && apt-get install -y \
     python3-pip \
     python3-dev \
     openjdk-11-jre \
+    unzip \
     && rm -rf /var/lib/apt/lists/*
+
+# Install uv for faster Python package management
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh && \
+    echo 'export PATH="/root/.local/bin:$PATH"' >> /root/.bashrc
 
 # Install Gauge
 RUN curl -SsL https://downloads.gauge.org/stable | sh && \
@@ -24,11 +29,11 @@ RUN curl -SsL https://downloads.gauge.org/stable | sh && \
 
 # Install Python dependencies for Gauge
 COPY requirements.txt /tmp/requirements.txt
-RUN pip3 install --no-cache-dir -r /tmp/requirements.txt && \
+RUN /root/.local/bin/uv pip install --system -r /tmp/requirements.txt && \
     rm /tmp/requirements.txt
 
 # Install additional Python packages for Gauge
-RUN pip3 install --no-cache-dir \
+RUN /root/.local/bin/uv pip install --system \
     getgauge \
     selenium \
     requests \

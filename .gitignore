@@ -8,6 +8,7 @@ logs
 
 # Gauge - reports dir
 reports
+outputs
 
 # Gauge - data dir
 data

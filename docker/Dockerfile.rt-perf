@@ -39,9 +39,13 @@ RUN apt-get update && apt-get install -y \
     dnsutils \
     && rm -rf /var/lib/apt/lists/*
 
+# Install uv for faster Python package management
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh && \
+    echo 'export PATH="/root/.local/bin:$PATH"' >> /root/.bashrc
+
 # Install Python dependencies
 COPY requirements.txt /tmp/requirements.txt
-RUN pip3 install --no-cache-dir -r /tmp/requirements.txt && \
+RUN /root/.local/bin/uv pip install --system -r /tmp/requirements.txt && \
     rm /tmp/requirements.txt
 
 # Install pip_stress (if available in repositories or build from source)
