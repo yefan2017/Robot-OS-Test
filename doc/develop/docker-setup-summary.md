@@ -20,7 +20,7 @@ A comprehensive Docker Compose configuration for Linux Real-Time performance tes
 
 ```
 docker/
-├── docker-compose.yml          # Multi-service configuration
+├── docker compose.yml          # Multi-service configuration
 ├── Dockerfile.rt-perf          # RT performance testing image
 ├── Dockerfile.gauge            # Gauge test runner image  
 ├── Dockerfile.demo             # Demo report generator
@@ -29,7 +29,7 @@ docker/
 └── run-tests.sh               # Helper script (executable)
 
 doc/develop/
-├── docker-compose-setup.md     # Detailed technical documentation
+├── docker compose-setup.md     # Detailed technical documentation
 └── docker-setup-summary.md     # This summary document
 ```
 
@@ -68,35 +68,35 @@ doc/develop/
 
 2. **Development & Debugging**:
    ```bash
-   docker-compose up dev-environment
+   docker compose up dev-environment
    # Access at localhost:8080 for Jupyter
    ```
 
 3. **Structured Testing**:
    ```bash
-   docker-compose up gauge-runner
+   docker compose up gauge-runner
    ```
 
 4. **Result Analysis**:
    ```bash
-   docker-compose up demo-runner
+   docker compose up demo-runner
    ```
 
 ### Build Strategies
 
 - **Individual Service Build**:
   ```bash
-  docker-compose build linux-rt-perf
+  docker compose build linux-rt-perf
   ```
 
 - **Full Stack Build**:
   ```bash
-  docker-compose build
+  docker compose build
   ```
 
 - **Development Build**:
   ```bash
-  docker-compose build --no-cache dev-environment
+  docker compose build --no-cache dev-environment
   ```
 
 ## Integration Points
@@ -114,7 +114,7 @@ doc/develop/
 
 **Adding New Services**:
 1. Create Dockerfile in `docker/` directory
-2. Add service definition to `docker-compose.yml`
+2. Add service definition to `docker compose.yml`
 3. Configure volume mounts and dependencies
 4. Update helper scripts and documentation
 
@@ -171,7 +171,7 @@ All services include health monitoring:
 
 ### Logging Strategy
 
-- **Service Logs**: `docker-compose logs [service]`
+- **Service Logs**: `docker compose logs [service]`
 - **Application Logs**: Written to mounted `reports/` directory
 - **System Logs**: Available via container inspection
 
@@ -179,16 +179,16 @@ All services include health monitoring:
 
 ```bash
 # Service status
-docker-compose ps
+docker compose ps
 
 # Resource usage
 docker stats
 
 # Interactive access
-docker-compose exec dev-environment bash
+docker compose exec dev-environment bash
 
 # Log inspection
-docker-compose logs -f linux-rt-perf
+docker compose logs -f linux-rt-perf
 ```
 
 ## Future Roadmap
@@ -212,7 +212,7 @@ docker-compose logs -f linux-rt-perf
 
 ### Documentation
 - **User Guide**: `docker/README.md`
-- **Technical Details**: `doc/develop/docker-compose-setup.md`
+- **Technical Details**: `doc/develop/docker compose-setup.md`
 - **Quick Reference**: This document
 
 ### Troubleshooting

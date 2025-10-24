@@ -49,7 +49,7 @@ class UARTStrategy(ConnectionStrategy):
             if timeout:
                 self.serial.write_timeout = timeout
                 
-            self.serial.write(f"{command}\n".encode())
+            self.serial.write((command + "\n").encode())
             self.last_activity = time.time()
             return True, f"Command sent: {command}"
         except Exception as e:

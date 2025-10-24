@@ -31,7 +31,8 @@ class TestPathConversion(unittest.TestCase):
         
         # Convert drive letter to lowercase for comparison
         drive = Path(cwd).drive.lower().rstrip(':')
-        expected = f"/mnt/{drive}/{cwd[len(drive)+1:].replace('\\', '/')}/data/input.txt"
+        path_clean = cwd[len(drive)+1:].replace('\\', '/')
+        expected = f"/mnt/{drive}/{path_clean}/data/input.txt"
         
         result = self.ft._convert_to_wsl_path(rel_path)
         self.assertEqual(result, expected)

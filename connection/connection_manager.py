@@ -12,6 +12,7 @@ from .connection_strategy import ConnectionStrategy
 from .ssh_strategy import SSHStrategy
 from .uart_strategy import UARTStrategy
 from .wsl_strategy import WSLStrategy
+from .local_strategy import LocalStrategy
 from .file_transfer_strategy import SSHFileTransferStrategy, WSLFileTransferStrategy
 
 # Load environment variables
@@ -37,7 +38,8 @@ class ConnectionManager:
         self.timeouts = {
             'ssh': 30,
             'uart': 60,
-            'wsl': 10
+            'wsl': 10,
+            'local': 30
         }
         self.file_transfer_strategy = None
 
@@ -62,18 +64,48 @@ class ConnectionManager:
             return UARTStrategy(config)
         elif connection_type == "wsl":
             return WSLStrategy(config)
+        elif connection_type == "local":
+            return LocalStrategy(config)
         else:
             raise ValueError(f"Unknown connection type: {connection_type}")
     
     def get_connection_type(self) -> str:
-        """Determine connection type"""
+        """Determine connection type with smart environment detection"""
+        # Check if we're in Docker/Linux environment first
+        if self._is_docker_environment():
+            return "local"
+        if self._is_linux_environment():
+            return "local"
+            
+        # Check environment variables for specific connection types
         if os.getenv("use_wsl", "false").lower() == "true":
             return "wsl"
         if os.getenv("TARGET_IP") or os.getenv("target_ip"):
             return "ssh"
         if os.getenv("UART_PORT") or os.getenv("uart_port"):
             return "uart"
-        return "unknown"
+            
+        # Default to local execution
+        return "local"
+    
+    def _is_docker_environment(self) -> bool:
+        """Check if running in Docker container"""
+        try:
+            # Check for Docker environment files
+            if os.path.exists("/.dockerenv"):
+                return True
+            # Check cgroup for Docker
+            with open("/proc/1/cgroup", "r") as f:
+                if "docker" in f.read():
+                    return True
+            return False
+        except:
+            return False
+    
+    def _is_linux_environment(self) -> bool:
+        """Check if running in Linux environment"""
+        import platform
+        return platform.system().lower() == "linux"
     
     def get_connection(self) -> str:
         """Get current connection type"""

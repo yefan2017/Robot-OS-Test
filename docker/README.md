@@ -4,8 +4,14 @@
 
 This directory contains Docker configurations for running Linux Real-Time performance tests in isolated, reproducible environments. The setup includes optimized Docker images and VS Code Remote Containers integration.
 
+ * optimized dev: docker/Dockerfile.dev-optimized
+```bash
 $ docker images | grep robot-os-test-dev
-robot-os-test-dev   latest    64ff3d892ebf   11 minutes ago   895MB
+```
+robot-os-test-dev   latest    64ff3d892ebf   50 minutes ago   895MB
+
+ * full dev: docker/Dockerfile.dev
+robot-os-test-dev   latest    622052159339   10 minutes ago   1.35GB
 
 ## Quick Start
 

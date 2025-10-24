@@ -5,6 +5,15 @@ This directory contains development documentation for the robot-os-test project'
 
 ## Quick Navigation
 
+ * optimized dev: docker/Dockerfile.dev-optimized
+```bash
+$ docker images | grep robot-os-test-dev
+```
+robot-os-test-dev   latest    64ff3d892ebf   50 minutes ago   895MB
+
+ * full dev: docker/Dockerfile.dev
+robot-os-test-dev   latest    622052159339   10 minutes ago   1.35GB
+
 ### Latest Development Documents (Most Recent First)
 
 #### 1. [Issues Fixed Summary](./issues-fixed-summary.md)

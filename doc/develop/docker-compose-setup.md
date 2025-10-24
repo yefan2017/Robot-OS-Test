@@ -371,7 +371,7 @@ echo 1 > /proc/sys/kernel/perf_event_paranoid
 **Network Issues**:
 ```bash
 # Check service connectivity
-docker-compose exec gauge-runner ping linux-rt-perf
+docker compose exec gauge-runner ping linux-rt-perf
 ```
 
 ### Debug Commands
@@ -379,13 +379,13 @@ docker-compose exec gauge-runner ping linux-rt-perf
 **Service Inspection**:
 ```bash
 # Check service status
-docker-compose ps
+docker compose ps
 
 # View service logs
-docker-compose logs linux-rt-perf
+docker compose logs linux-rt-perf
 
 # Interactive debugging
-docker-compose run --rm dev-environment
+docker compose run --rm dev-environment
 ```
 
 **Resource Monitoring**:
@@ -420,7 +420,7 @@ docker inspect linux-rt-perf-test
 
 **Adding New Services**:
 1. Create new Dockerfile in `docker/` directory
-2. Add service definition to `docker-compose.yml`
+2. Add service definition to `docker compose.yml`
 3. Update volume mounts and dependencies
 4. Add to helper scripts
 

@@ -13,6 +13,13 @@ The Robot OS Test project provides a comprehensive Docker-based development envi
 
 # Or manually
 docker build -f docker/Dockerfile.dev -t robot-os-test-dev:latest .
+
+$ docker run --rm -it --privileged -v $(pwd):/workspace -w /workspace robot-os-test-dev:latest bash scripts/test_1.5_linux_rt_perf.sh
+=====================================
+步骤 [1/7] | 14%
+开始: 中断延迟测试
+执行命令: sudo cyclictest -m -p90 -h1000 -l100000 -i200 -D60 -q > linu...
+✔ 完成! 耗时: 20秒
 ```
 
 ### 2. Start Development Environment
@@ -300,15 +307,147 @@ The development environment can be integrated into CI/CD pipelines:
   run: ./docker/dev-scripts.sh test all
 ```
 
+## Progressive Pressure Testing Pipeline
+
+### Overview
+The project now includes a comprehensive progressive pressure testing pipeline with 5-stage escalation from zero to extreme pressure, fully compatible with Docker testing.
+
+### Key Features
+- ✅ **Fixed Priority 99 Usage**: Now uses priority 98 (corrected from 99)
+- ✅ **Proper IPC Testing Tools**: Added pmqtest, hackbench (replaced incorrect pip_stress)
+- ✅ **System Load Simulation**: Background processes for realistic testing
+- ✅ **JSON/JSONL.gz Outputs**: Perfetto-compatible formats for analysis
+- ✅ **5-Stage Progressive Testing**: Zero → Light → Medium → High → Extreme pressure
+
+### Docker Testing Commands
+
+#### Validation Test
+```bash
+# Run validation test in Docker
+docker run --rm -it -v $(pwd):/workspace -w /workspace robot-os-test-dev:latest python3 scripts/test_progressive_pressure.py
+```
+
+#### Progressive Pipeline Execution
+```bash
+# Execute complete progressive pipeline
+docker run --rm -it -v $(pwd):/workspace -w /workspace robot-os-test-dev:latest python3 scripts/run_pressure_test.py --progressive --all-stages
+
+# Run individual stages
+docker run --rm -it -v $(pwd):/workspace -w /workspace robot-os-test-dev:latest python3 scripts/run_pressure_test.py --stage zero_pressure_baseline
+docker run --rm -it -v $(pwd):/workspace -w /workspace robot-os-test-dev:latest python3 scripts/run_pressure_test.py --stage light_pressure
+docker run --rm -it -v $(pwd):/workspace -w /workspace robot-os-test-dev:latest python3 scripts/run_pressure_test.py --stage medium_pressure
+docker run --rm -it -v $(pwd):/workspace -w /workspace robot-os-test-dev:latest python3 scripts/run_pressure_test.py --stage high_pressure
+docker run --rm -it -v $(pwd):/workspace -w /workspace robot-os-test-dev:latest python3 scripts/run_pressure_test.py --stage extreme_pressure
+```
+
+### 5-Stage Progressive Testing
+
+#### Stage 1: Zero Pressure Baseline
+- **Objective**: Establish baseline performance in ideal conditions
+- **Tools**: cyclictest (1 thread), pmqtest (2 threads)
+- **Expected Latency**: <50μs (interrupt), <15μs (IPC)
+
+#### Stage 2: Light Pressure
+- **Objective**: Validate performance under normal system load
+- **Tools**: stress-ng (2 workers), cyclictest (2 threads), pmqtest (4 threads)
+- **Expected Latency**: <80μs (interrupt), <25μs (IPC)
+
+#### Stage 3: Medium Pressure
+- **Objective**: Test performance under moderate system stress
+- **Tools**: stress-ng (4 workers), hackbench, cyclictest (4 threads), pmqtest (8 threads)
+- **Expected Latency**: <120μs (interrupt), <40μs (IPC)
+
+#### Stage 4: High Pressure
+- **Objective**: Validate stability under heavy system load
+- **Tools**: stress-ng (8 workers), hackbench, cyclictest (8 threads), pmqtest (16 threads)
+- **Expected Latency**: <150μs (interrupt), <60μs (IPC)
+
+#### Stage 5: Extreme Pressure
+- **Objective**: Test limits under extreme system conditions
+- **Tools**: stress-ng (16 workers), hackbench, cyclictest (16 threads), pmqtest (32 threads)
+- **Expected Latency**: <200μs (interrupt), <100μs (IPC)
+
+### Data Output Formats
+
+#### JSON/JSONL.gz for Perfetto
+```bash
+# Reports generated in ./reports/ directory
+ls -la reports/
+# progressive_pressure_report_*.jsonl.gz  # Perfetto-compatible
+# progressive_pressure_report_*.json      # Easy parsing
+# progressive_pressure_report_*.md        # Human-readable
+```
+
+#### Perfetto Trace Generation
+```bash
+# Perfetto traces for timeline visualization
+ls -la reports/pressure_test_trace_*.perfetto-trace
+```
+
+### Integration with 7 Test Goals
+
+All 7 test goals are validated across progressive stages:
+- **Goal 1.1**: OpenAMP Functionality
+- **Goal 1.2**: IPC Performance (<15μs)
+- **Goal 1.3**: EtherCAT Extreme Performance (<15μs)
+- **Goal 1.4**: FastDDS Communication
+- **Goal 1.5**: LinuxRT Real-time Performance
+- **Goal 1.6**: FreeRTOS Response (≤15μs)
+- **Goal 1.7**: EtherCAT Performance
+
+### Docker Testing Workflow
+
+#### Phase 1: Environment Setup
+```bash
+# Verify Docker image exists
+docker images | grep robot-os-test-dev
+
+# Run validation test
+docker run --rm -it -v $(pwd):/workspace -w /workspace robot-os-test-dev:latest python3 scripts/test_progressive_pressure.py
+```
+
+#### Phase 2: Progressive Pipeline
+```bash
+# Execute complete progressive testing
+docker run --rm -it -v $(pwd):/workspace -w /workspace robot-os-test-dev:latest python3 scripts/run_pressure_test.py --progressive --all-stages
+```
+
+#### Phase 3: Data Analysis
+```bash
+# Analyze generated reports
+ls -la reports/
+# Use JSON/JSONL.gz files with Perfetto UI
+# Generate markdown reports from JSON data
+```
+
+### Configuration Files
+
+#### Progressive Pressure Suites
+- **Location**: `templates/tool_configs/progressive_pressure_suites.json`
+- **Structure**: 5-stage progressive testing configuration
+- **Features**: Expected metrics, timeouts, completion patterns
+
+#### Test Commands
+- **Location**: `templates/tool_configs/test_commands.json`
+- **Tools**: cyclictest, stress-ng, pmqtest, hackbench
+- **Parameters**: Priority 98 (corrected from 99)
+
+### Development Documentation
+
+For detailed implementation details and issue tracking:
+- **[DEVELOP-README.md](./DEVELOP-README.md)** - Main entry point
+- **[Issues Fixed Summary](./issues-fixed-summary.md)** - Comprehensive fixes
+- **[Pipeline Implementation](./pipeline-to-do.md)** - Progressive testing strategy
+
 ## Next Steps
 
-1. **Explore Tools**: Use `./docker/dev-scripts.sh status` to see available tools
-2. **Run Examples**: Try the quick test commands
-3. **Customize Environment**: Modify Dockerfile.dev for specific needs
-4. **Integrate Workflow**: Incorporate into your development process
+1. **Explore Progressive Testing**: Use Docker commands above to test the pipeline
+2. **Validate 7 Test Goals**: Ensure all goals meet performance requirements
+3. **Generate Reports**: Use JSON/JSONL.gz outputs for Perfetto analysis
+4. **Customize Parameters**: Modify configuration files for specific needs
 
 ---
 
-*Last Updated: 2025-01-22*  
-*Version: 1.0*  
+*Last Updated: 2025-01-24*  
+*Version: 2.0 (Progressive Pressure Testing)*  
 *Maintainer: Development Team*

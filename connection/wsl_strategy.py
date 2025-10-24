@@ -153,7 +153,7 @@ class WSLStrategy(ConnectionStrategy):
                     error_output = result.stderr.decode(self.encoding, errors='replace')
                 except UnicodeDecodeError:
                     error_output = result.stderr.decode('gbk', errors='replace')
-                output += f"\nError: {error_output}"
+                output = output + "\nError: " + error_output
             
             return result.returncode == 0, output
         except subprocess.TimeoutExpired:
@@ -196,9 +196,11 @@ class WSLStrategy(ConnectionStrategy):
             # Copy file using wsl command with Windows path
             # Use the Windows path directly since WSL can access Windows filesystem
             win_path = os.path.abspath(local_path)
+            # Convert Windows path to WSL format
+            win_path_clean = win_path[2:].replace('\\', '/')
+            wsl_path = "/mnt/c/" + win_path[0].lower() + win_path_clean
             result = subprocess.run(
-                ["wsl", "--distribution", self.config['WSL_DISTRO'], "cp", 
-                 f"/mnt/c/{win_path[0].lower()}{win_path[2:].replace('\\', '/')}", abs_remote],
+                ["wsl", "--distribution", self.config['WSL_DISTRO'], "cp", wsl_path, abs_remote],
                 capture_output=True,
                 text=True,
                 encoding=self.encoding,
