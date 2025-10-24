@@ -201,16 +201,29 @@ The container environment supports comprehensive RT performance testing:
 - **Priority Inversion**: Target ≤ 150μs
 - **IPC Message Latency**: Target ≤ 200μs
 
+## Progressive Pressure Testing
+
+**Latest Development:** The project now includes a comprehensive progressive pressure testing pipeline with 5-stage escalation from zero to extreme pressure.
+
+**Key Features:**
+- ✅ Fixed critical priority 99 usage errors (now 98)
+- ✅ Added proper IPC testing tools (pmqtest, hackbench)
+- ✅ Implemented system load simulation
+- ✅ JSON/JSONL.gz outputs for Perfetto analysis
+- ✅ 5-stage progressive testing strategy
+
+**Documentation:** See [Development Documentation](../doc/develop/DEVELOP-README.md) for detailed implementation details, issues fixed, and Docker testing instructions.
+
 ## Next Steps
 
 1. **Start with VS Code Remote Containers** for seamless development
 2. **Explore the test scripts** in the `scripts/` directory
-3. **Run the demo test suite**: `python run_demo.py --remote-shell --wsl`
+3. **Run the progressive pressure tests**: `python scripts/run_pressure_test.py --progressive`
 4. **Generate performance reports** using the built-in reporting tools
 5. **Customize test parameters** in the configuration files
 
 ---
 
-*Last Updated: 2025-01-22*  
-*Version: 2.0 (Optimized Build)*  
+*Last Updated: 2025-01-24*  
+*Version: 2.1 (Progressive Pressure Testing)*  
 *Maintainer: Development Team*

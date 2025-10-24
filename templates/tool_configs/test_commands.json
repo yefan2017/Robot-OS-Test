@@ -12,11 +12,11 @@
       },
       "priority": {
         "name": "priority",
-        "description": "priority of highest prio thread",
+        "description": "priority of highest prio thread (use 98 or lower, not 99)",
         "type": "integer",
         "required": false,
         "default": 80,
-        "choices": [80, 90, 99]
+        "choices": [80, 90, 98]
       },
       "interval": {
         "name": "interval",
@@ -55,9 +55,9 @@
         },
         "priority": {
           "type": "integer",
-          "description": "priority of highest prio thread",
+          "description": "priority of highest prio thread (use 98 or lower, not 99)",
           "default": 80,
-          "enum": [80, 90, 99]
+          "enum": [80, 90, 98]
         },
         "interval": {
           "type": "integer",
@@ -130,6 +130,155 @@
           "description": "test duration in seconds",
           "default": 10,
           "enum": [10, 30, 60]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "pmqtest": {
+    "template": "pmqtest -t{threads} -p{priority} -i{iterations} -s{message_size}",
+    "formatted_params": {
+      "threads": {
+        "name": "threads",
+        "description": "number of threads for POSIX message queue test",
+        "type": "integer",
+        "required": false,
+        "default": 2,
+        "choices": [2, 4, 8, 16]
+      },
+      "priority": {
+        "name": "priority",
+        "description": "priority of test threads (use 98 or lower)",
+        "type": "integer",
+        "required": false,
+        "default": 98,
+        "choices": [80, 90, 98]
+      },
+      "iterations": {
+        "name": "iterations",
+        "description": "number of message iterations",
+        "type": "integer",
+        "required": false,
+        "default": 1000,
+        "choices": [1000, 5000, 10000, 20000]
+      },
+      "message_size": {
+        "name": "message_size",
+        "description": "message size in bytes",
+        "type": "integer",
+        "required": false,
+        "default": 64,
+        "choices": [64, 128, 256, 512, 1024]
+      }
+    },
+    "json_schema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "threads": {
+          "type": "integer",
+          "description": "number of threads for POSIX message queue test",
+          "default": 2,
+          "enum": [2, 4, 8, 16]
+        },
+        "priority": {
+          "type": "integer",
+          "description": "priority of test threads (use 98 or lower)",
+          "default": 98,
+          "enum": [80, 90, 98]
+        },
+        "iterations": {
+          "type": "integer",
+          "description": "number of message iterations",
+          "default": 1000,
+          "enum": [1000, 5000, 10000, 20000]
+        },
+        "message_size": {
+          "type": "integer",
+          "description": "message size in bytes",
+          "default": 64,
+          "enum": [64, 128, 256, 512, 1024]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "hackbench": {
+    "template": "hackbench -g{groups} -f{fds} {process_flag} -s{datasize} -l{loops}",
+    "formatted_params": {
+      "groups": {
+        "name": "groups",
+        "description": "number of groups",
+        "type": "integer",
+        "required": false,
+        "default": 5,
+        "choices": [5, 10, 15, 20]
+      },
+      "fds": {
+        "name": "fds",
+        "description": "file descriptors per child",
+        "type": "integer",
+        "required": false,
+        "default": 10,
+        "choices": [10, 15, 20, 25]
+      },
+      "processes": {
+        "name": "processes",
+        "description": "use processes instead of threads",
+        "type": "boolean",
+        "required": false,
+        "default": true,
+        "choices": [true, false]
+      },
+      "datasize": {
+        "name": "datasize",
+        "description": "message data size in bytes",
+        "type": "integer",
+        "required": false,
+        "default": 256,
+        "choices": [256, 512, 1024]
+      },
+      "loops": {
+        "name": "loops",
+        "description": "number of message loops",
+        "type": "integer",
+        "required": false,
+        "default": 100,
+        "choices": [100, 200, 500]
+      }
+    },
+    "json_schema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {
+        "groups": {
+          "type": "integer",
+          "description": "number of groups",
+          "default": 5,
+          "enum": [5, 10, 15, 20]
+        },
+        "fds": {
+          "type": "integer",
+          "description": "file descriptors per child",
+          "default": 10,
+          "enum": [10, 15, 20, 25]
+        },
+        "processes": {
+          "type": "boolean",
+          "description": "use processes instead of threads",
+          "default": true
+        },
+        "datasize": {
+          "type": "integer",
+          "description": "message data size in bytes",
+          "default": 256,
+          "enum": [256, 512, 1024]
+        },
+        "loops": {
+          "type": "integer",
+          "description": "number of message loops",
+          "default": 100,
+          "enum": [100, 200, 500]
         }
       },
       "additionalProperties": false

@@ -1,0 +1,270 @@
+{
+  "zero_pressure_baseline": {
+    "name": "零压力基线测试",
+    "description": "无系统负载下的基础性能测试，验证系统在理想条件下的性能",
+    "commands": [
+      {
+        "id": "cyclictest",
+        "params": {
+          "threads": 1,
+          "priority": 98,
+          "interval": 1000,
+          "iterations": 1000,
+          "affinity": 0
+        },
+        "completion_pattern": "Max Latencies",
+        "timeout": 30,
+        "expected_metrics": {
+          "max_latency": 50,
+          "avg_latency": 20
+        }
+      },
+      {
+        "id": "pmqtest",
+        "params": {
+          "threads": 2,
+          "priority": 98,
+          "iterations": 1000,
+          "message_size": 64
+        },
+        "completion_pattern": "completed",
+        "timeout": 30,
+        "expected_metrics": {
+          "max_latency": 15,
+          "avg_latency": 8
+        }
+      }
+    ]
+  },
+  "light_pressure": {
+    "name": "轻度压力测试",
+    "description": "轻度系统负载下的性能测试，验证系统在正常负载下的稳定性",
+    "commands": [
+      {
+        "id": "stress_ng",
+        "params": {
+          "workers": 2,
+          "method": "matrixprod",
+          "duration": 30
+        },
+        "completion_pattern": "completed",
+        "timeout": 40,
+        "background": true
+      },
+      {
+        "id": "cyclictest",
+        "params": {
+          "threads": 2,
+          "priority": 98,
+          "interval": 500,
+          "iterations": 2000,
+          "affinity": 0
+        },
+        "completion_pattern": "Max Latencies",
+        "timeout": 60,
+        "expected_metrics": {
+          "max_latency": 80,
+          "avg_latency": 30
+        }
+      },
+      {
+        "id": "pmqtest",
+        "params": {
+          "threads": 4,
+          "priority": 98,
+          "iterations": 2000,
+          "message_size": 128
+        },
+        "completion_pattern": "completed",
+        "timeout": 60,
+        "expected_metrics": {
+          "max_latency": 25,
+          "avg_latency": 12
+        }
+      }
+    ]
+  },
+  "medium_pressure": {
+    "name": "中度压力测试",
+    "description": "中度系统负载下的性能测试，验证系统在较高负载下的性能",
+    "commands": [
+      {
+        "id": "stress_ng",
+        "params": {
+          "workers": 4,
+          "method": "all",
+          "duration": 60
+        },
+        "completion_pattern": "completed",
+        "timeout": 70,
+        "background": true
+      },
+      {
+        "id": "hackbench",
+        "params": {
+          "groups": 5,
+          "fds": 10,
+          "processes": true,
+          "datasize": 256,
+          "loops": 100
+        },
+        "completion_pattern": "Time:",
+        "timeout": 60,
+        "background": true
+      },
+      {
+        "id": "cyclictest",
+        "params": {
+          "threads": 4,
+          "priority": 98,
+          "interval": 200,
+          "iterations": 5000,
+          "affinity": 0
+        },
+        "completion_pattern": "Max Latencies",
+        "timeout": 120,
+        "expected_metrics": {
+          "max_latency": 120,
+          "avg_latency": 45
+        }
+      },
+      {
+        "id": "pmqtest",
+        "params": {
+          "threads": 8,
+          "priority": 98,
+          "iterations": 5000,
+          "message_size": 256
+        },
+        "completion_pattern": "completed",
+        "timeout": 120,
+        "expected_metrics": {
+          "max_latency": 40,
+          "avg_latency": 18
+        }
+      }
+    ]
+  },
+  "high_pressure": {
+    "name": "高度压力测试",
+    "description": "高度系统负载下的性能测试，验证系统在极限负载下的稳定性",
+    "commands": [
+      {
+        "id": "stress_ng",
+        "params": {
+          "workers": 8,
+          "method": "all",
+          "duration": 120
+        },
+        "completion_pattern": "completed",
+        "timeout": 130,
+        "background": true
+      },
+      {
+        "id": "hackbench",
+        "params": {
+          "groups": 10,
+          "fds": 20,
+          "processes": true,
+          "datasize": 512,
+          "loops": 200
+        },
+        "completion_pattern": "Time:",
+        "timeout": 120,
+        "background": true
+      },
+      {
+        "id": "cyclictest",
+        "params": {
+          "threads": 8,
+          "priority": 98,
+          "interval": 100,
+          "iterations": 10000,
+          "affinity": 0
+        },
+        "completion_pattern": "Max Latencies",
+        "timeout": 180,
+        "expected_metrics": {
+          "max_latency": 150,
+          "avg_latency": 60
+        }
+      },
+      {
+        "id": "pmqtest",
+        "params": {
+          "threads": 16,
+          "priority": 98,
+          "iterations": 10000,
+          "message_size": 512
+        },
+        "completion_pattern": "completed",
+        "timeout": 180,
+        "expected_metrics": {
+          "max_latency": 60,
+          "avg_latency": 25
+        }
+      }
+    ]
+  },
+  "extreme_pressure": {
+    "name": "极限压力测试",
+    "description": "极限系统负载下的性能测试，验证系统在极端条件下的稳定性",
+    "commands": [
+      {
+        "id": "stress_ng",
+        "params": {
+          "workers": 16,
+          "method": "all",
+          "duration": 300
+        },
+        "completion_pattern": "completed",
+        "timeout": 310,
+        "background": true
+      },
+      {
+        "id": "hackbench",
+        "params": {
+          "groups": 20,
+          "fds": 25,
+          "processes": true,
+          "datasize": 1024,
+          "loops": 500
+        },
+        "completion_pattern": "Time:",
+        "timeout": 300,
+        "background": true
+      },
+      {
+        "id": "cyclictest",
+        "params": {
+          "threads": 16,
+          "priority": 98,
+          "interval": 50,
+          "iterations": 20000,
+          "affinity": 0
+        },
+        "completion_pattern": "Max Latencies",
+        "timeout": 300,
+        "expected_metrics": {
+          "max_latency": 200,
+          "avg_latency": 80
+        }
+      },
+      {
+        "id": "pmqtest",
+        "params": {
+          "threads": 32,
+          "priority": 98,
+          "iterations": 20000,
+          "message_size": 1024
+        },
+        "completion_pattern": "completed",
+        "timeout": 300,
+        "expected_metrics": {
+          "max_latency": 100,
+          "avg_latency": 35
+        }
+      }
+    ]
+  }
+}

@@ -478,6 +478,21 @@ robot-os-test/
 - **健康监控**: 所有服务包含健康检查
 
 
+## Development Documentation
+
+### Progressive Pressure Testing Implementation
+
+**Latest Development:** The project now includes a comprehensive progressive pressure testing pipeline with 5-stage escalation from zero to extreme pressure.
+
+**Key Features:**
+- ✅ Fixed critical priority 99 usage errors (now 98)
+- ✅ Added proper IPC testing tools (pmqtest, hackbench)
+- ✅ Implemented system load simulation
+- ✅ JSON/JSONL.gz outputs for Perfetto analysis
+- ✅ 5-stage progressive testing strategy
+
+**Documentation:** See [Development Documentation](./doc/develop/DEVELOP-README.md) for detailed implementation details, issues fixed, and Docker testing instructions.
+
 ## 项目模块视角
 
 ### module
