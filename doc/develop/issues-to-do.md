@@ -96,6 +96,31 @@ echo 1 > /proc/irq/121/smp_affinity
 sudo cyclictest -m -p98 ...
 ```
 
+### 6. SH Shell Compatibility for Embedded Linux
+**Problem:**
+- Scripts use bash-specific features incompatible with embedded Linux devices
+- Embedded devices often only have `sh` available, not `bash`
+- Results in `$'\r' command not found` errors due to Windows line endings
+
+**Required Fixes:**
+- Convert line endings from CRLF to LF
+- Change shebang from `#!/bin/bash` to `#!/bin/sh`
+- Replace bash-specific syntax with POSIX-compliant alternatives
+- Remove `local` keyword (not POSIX)
+- Use `[ ]` instead of `[[ ]]` for conditional tests
+- Replace bash string manipulation with POSIX alternatives
+
+**Correct Implementation:**
+```bash
+#!/bin/sh
+# Use cut instead of bash substring expansion
+echo "Executing command: $(echo "$command" | cut -c1-60)..."
+# Use [ ] instead of [[ ]]
+if [ -f "$file" ]; then
+# Remove local keyword
+step_num=$1
+```
+
 ## Refinement Implementation Plan
 
 ### Phase 1: Critical Error Fixes (Immediate)
@@ -189,12 +214,12 @@ sudo cyclictest -m -p98 ...
   - mirror: git@codeup.aliyun.com:65e99a95db165442182dba54/Token-Arena/robot-os-test.git
 
 **Implementation Status:** ✅ **COMPLETED** - See [Issues Fixed Summary](./issues-fixed-summary.md)
-- **Fixed Version:** 613c2cdf923fae6c04fa2182f9921f58035b83e6
-- **Fixed Date:** 2025-01-24 11:35:37
-- **All Critical Issues:** Resolved
+- **Fixed Version:** 83bb8af0fc514956f3d52d1d66ec26b813f63bba
+- **Fixed Date:** 2025-01-27 14:30:00
+- **All Critical Issues:** Resolved (including SH shell compatibility)
 
 **Document Status:** Implementation Complete  
 **Priority:** High
 
 **For Cline AI Context:**
-This document identified critical rt-tests usage errors that have now been fixed. All issues including priority 99 usage, incorrect pip_stress parameters, missing system load simulation, insufficient test duration, and missing CPU/IRQ optimizations have been resolved in the progressive pressure testing implementation.
+This document identified critical rt-tests usage errors that have now been fixed. All issues including priority 99 usage, incorrect pip_stress parameters, missing system load simulation, insufficient test duration, missing CPU/IRQ optimizations, and SH shell compatibility for embedded Linux have been resolved in the progressive pressure testing implementation.

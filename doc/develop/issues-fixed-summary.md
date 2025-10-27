@@ -79,6 +79,23 @@ This document summarizes all critical issues that have been fixed in the robot-o
   - `错误` → `Error`
   - `警告` → `Warning`
 
+### 7. SH Shell Compatibility for Embedded Linux
+**Status:** ✅ **FIXED**
+- **Problem:** Scripts using bash-specific features incompatible with embedded Linux devices that only have `sh`
+- **Solution:** Converted script to POSIX-compliant shell syntax for embedded device compatibility
+- **Files Modified:**
+  - `scripts/test_1.5_linux_rt_perf.sh` - Complete POSIX shell conversion
+- **Key Changes Made:**
+  - **Line endings:** Converted CRLF to LF using `dos2unix`
+  - **Shebang:** Changed from `#!/bin/bash` to `#!/bin/sh`
+  - **Bash-specific syntax:** Replaced with POSIX-compliant alternatives
+  - **String manipulation:** Used `cut` instead of bash substring expansion
+  - **Conditional tests:** Used `[ ]` instead of `[[ ]]`
+  - **Variable scope:** Removed `local` keyword (not POSIX)
+  - **File testing:** Used `[ -f file ]` instead of `[[ -f file ]]`
+- **Impact:** Script now runs on embedded Linux devices with only `sh` available, no more `$'\r' command not found` errors
+- **Testing:** Validated with `sh -n` syntax check and local execution
+
 ## Implementation Files Created/Modified
 
 ### Core Implementation Files

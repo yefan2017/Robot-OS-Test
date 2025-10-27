@@ -1,8 +1,8 @@
-#!/bin/bash
+#!/bin/sh
 
 # Check required tools
 check_tool() {
-    if ! command -v $1 &> /dev/null 2>&1; then
+    if ! command -v "$1" > /dev/null 2>&1; then
         echo "ERROR: $1 not installed!" >&2
         exit 127
     fi
@@ -18,29 +18,29 @@ check_tool timeout
 # Create timestamped output directory
 timestamp=$(date +%Y%m%d_%H%M%S)
 output_dir="linux_rt_perf_$timestamp"
-mkdir -p $output_dir
+mkdir -p "$output_dir"
 
 # Step execution function (fully automated)
 run_step() {
-    local step_num=$1
-    local total_steps=$2
-    local description=$3
-    local command=$4
+    step_num=$1
+    total_steps=$2
+    description=$3
+    command=$4
     
     # Calculate progress percentage
-    local progress=$((step_num * 100 / total_steps))
+    progress=$((step_num * 100 / total_steps))
     
     echo "====================================="
     echo "Step [$step_num/$total_steps] | ${progress}%"
     echo "Starting: $description"
-    echo "Executing command: ${command:0:60}..."  # Show first 60 characters of command
+    echo "Executing command: $(echo "$command" | cut -c1-60)..."  # Show first 60 characters of command
     
     # Execute command and capture output
-    local start_time=$(date +%s)
+    start_time=$(date +%s)
     eval "$command" > /dev/null 2>&1
-    local status=$?
-    local end_time=$(date +%s)
-    local duration=$((end_time - start_time))
+    status=$?
+    end_time=$(date +%s)
+    duration=$((end_time - start_time))
     
     if [ $status -eq 0 ]; then
         echo "✔ Completed! Duration: ${duration} seconds"
@@ -67,16 +67,16 @@ run_step 2 $TOTAL_STEPS "Scheduling latency test" \
 # Step 3: Priority inversion test
 run_priority_inversion_test() {
     # Run priority inversion test with real-time latency monitoring
-    sudo cyclictest -m -p95 -D 30s -i 1000 -H 10000 -q > $output_dir/priority_inversion_latency.log &
-    local stress_pid=$!
-    sudo pip_stress --lock-test -i 1000 > $output_dir/priority_inversion.log
-    kill $stress_pid
+    sudo cyclictest -m -p95 -D 30s -i 1000 -H 10000 -q > "$output_dir/priority_inversion_latency.log" &
+    stress_pid=$!
+    sudo pip_stress --lock-test -i 1000 > "$output_dir/priority_inversion.log"
+    kill "$stress_pid" 2>/dev/null || true
     
     # Extract key metrics
-    MAX_INVERSION=$(grep "Max Latencies" $output_dir/priority_inversion_latency.log | awk '{print $3}')
-    AVG_INVERSION=$(grep "Avg Latencies" $output_dir/priority_inversion_latency.log | awk '{print $3}')
-    echo "Maximum priority inversion latency: ${MAX_INVERSION}μs" | tee -a $output_dir/results.log
-    echo "Average priority inversion latency: ${AVG_INVERSION}μs" | tee -a $output_dir/results.log
+    MAX_INVERSION=$(grep "Max Latencies" "$output_dir/priority_inversion_latency.log" | awk '{print $3}')
+    AVG_INVERSION=$(grep "Avg Latencies" "$output_dir/priority_inversion_latency.log" | awk '{print $3}')
+    echo "Maximum priority inversion latency: ${MAX_INVERSION}μs" | tee -a "$output_dir/results.log"
+    echo "Average priority inversion latency: ${AVG_INVERSION}μs" | tee -a "$output_dir/results.log"
 }
 
 run_step 3 $TOTAL_STEPS "Priority inversion test" \
@@ -85,16 +85,16 @@ run_step 3 $TOTAL_STEPS "Priority inversion test" \
 # Step 4: IPC message latency test
 run_ipc_test() {
     # Run IPC test with real-time latency monitoring
-    sudo cyclictest -m -p95 -D 30s -i 1000 -H 10000 -q > $output_dir/ipc_latency.log &
-    local stress_pid=$!
-    sudo pip_stress -i 1000 > $output_dir/ipc.log
-    kill $stress_pid
+    sudo cyclictest -m -p95 -D 30s -i 1000 -H 10000 -q > "$output_dir/ipc_latency.log" &
+    stress_pid=$!
+    sudo pip_stress -i 1000 > "$output_dir/ipc.log"
+    kill "$stress_pid" 2>/dev/null || true
     
     # Extract key metrics
-    MAX_IPC=$(grep "Max Latencies" $output_dir/ipc_latency.log | awk '{print $3}')
-    AVG_IPC=$(grep "Avg Latencies" $output_dir/ipc_latency.log | awk '{print $3}')
-    echo "Maximum IPC latency: ${MAX_IPC}μs" | tee -a $output_dir/results.log
-    echo "Average IPC latency: ${AVG_IPC}μs" | tee -a $output_dir/results.log
+    MAX_IPC=$(grep "Max Latencies" "$output_dir/ipc_latency.log" | awk '{print $3}')
+    AVG_IPC=$(grep "Avg Latencies" "$output_dir/ipc_latency.log" | awk '{print $3}')
+    echo "Maximum IPC latency: ${MAX_IPC}μs" | tee -a "$output_dir/results.log"
+    echo "Average IPC latency: ${AVG_IPC}μs" | tee -a "$output_dir/results.log"
 }
 
 run_step 4 $TOTAL_STEPS "IPC message latency test" \
@@ -114,10 +114,10 @@ start_time_step6=$(date +%s)
 
 # Validate critical parameters
 validate_params() {
-    local param=$1
-    local min=$2
-    local max=$3
-    if [[ $param -lt $min || $param -gt $max ]]; then
+    param=$1
+    min=$2
+    max=$3
+    if [ "$param" -lt "$min" ] || [ "$param" -gt "$max" ]; then
         echo "Error: Parameter out of range ($min-$max)"
         return 1
     fi
@@ -134,7 +134,7 @@ if [ -d "$FLAMEGRAPH_DIR" ]; then
     STACKCOLLAPSE="$FLAMEGRAPH_DIR/stackcollapse-perf.pl"
     FLAMEGRAPH="$FLAMEGRAPH_DIR/flamegraph.pl"
     
-    if [[ -f "$STACKCOLLAPSE" && -f "$FLAMEGRAPH" ]]; then
+    if [ -f "$STACKCOLLAPSE" ] && [ -f "$FLAMEGRAPH" ]; then
         # Dynamically select process with highest CPU usage
         CPU_PID=$(ps -eo pid,%cpu --sort=-%cpu | awk 'NR==2 && $2>5 {print $1}')
         
@@ -154,16 +154,16 @@ if [ -d "$FLAMEGRAPH_DIR" ]; then
             timeout ${timeout:-40} sudo perf record -F 99 -g -p "$CPU_PID" -o "$PERF_DATA" -- sleep 30
             
             # Step 2: Restricted perf script dump
-            if [[ -s "$PERF_DATA" ]]; then
+            if [ -s "$PERF_DATA" ]; then
                 timeout ${timeout:-120} sudo perf script -i "$PERF_DATA" > "$PERF_SCRIPT"
                 
                 # Step 3: Step-by-step processing to avoid pipe blocking
-                if [[ -s "$PERF_SCRIPT" ]]; then
+                if [ -s "$PERF_SCRIPT" ]; then
                     timeout ${timeout:-60} perl "$STACKCOLLAPSE" "$PERF_SCRIPT" \
                         | timeout ${timeout:-60} perl "$FLAMEGRAPH" \
                         > "$output_dir/cpu_flamegraph.svg" 2> "$output_dir/flamegraph.log"
                     
-                    if [[ -s "$output_dir/cpu_flamegraph.svg" ]]; then
+                    if [ -s "$output_dir/cpu_flamegraph.svg" ]; then
                         echo "✔ Flame graph generation successful"
                         # Clean up temporary files
                         rm -f "$PERF_DATA" "$PERF_SCRIPT"
