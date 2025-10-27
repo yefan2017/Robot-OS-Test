@@ -8,12 +8,24 @@ check_tool() {
     fi
 }
 
+# Check optional tools (warn but continue)
+check_optional_tool() {
+    if ! command -v "$1" > /dev/null 2>&1; then
+        echo "⚠ WARNING: $1 not installed (optional)" >&2
+        return 1
+    fi
+    return 0
+}
+
+# Essential tools (exit if missing)
 check_tool cyclictest
-check_tool hackbench
 check_tool pip_stress
-check_tool perf
-check_tool stress-ng
 check_tool timeout
+
+# Optional tools (warn but continue)
+check_optional_tool hackbench
+check_optional_tool perf
+check_optional_tool stress-ng
 
 # Create timestamped output directory
 timestamp=$(date +%Y%m%d_%H%M%S)
@@ -177,9 +189,14 @@ if [ -d "$FLAMEGRAPH_DIR" ]; then
                 echo "⚠ perf record did not generate valid data"
             fi
         else
-            echo "⚠ Warning: No active process found with CPU usage >5%, executing baseline process"
-            timeout ${timeout:-60} sudo perf record -F 99 -g -- stress-ng --cpu 1 --timeout 30
-            timeout ${timeout:-180} sudo perf script | perl "$STACKCOLLAPSE" | perl "$FLAMEGRAPH" > "$output_dir/baseline_flamegraph.svg"
+            echo "⚠ Warning: No active process found with CPU usage >5%"
+            if command -v stress-ng > /dev/null 2>&1; then
+                echo "Executing baseline process with stress-ng"
+                timeout ${timeout:-60} sudo perf record -F 99 -g -- stress-ng --cpu 1 --timeout 30
+                timeout ${timeout:-180} sudo perf script | perl "$STACKCOLLAPSE" | perl "$FLAMEGRAPH" > "$output_dir/baseline_flamegraph.svg"
+            else
+                echo "⚠ stress-ng not available, skipping baseline flame graph"
+            fi
         fi
     else
         echo "⚠ FlameGraph scripts missing: Required Perl scripts not found in $FLAMEGRAPH_DIR"
