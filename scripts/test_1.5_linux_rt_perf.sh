@@ -114,7 +114,14 @@ run_step 4 $TOTAL_STEPS "IPC message latency test" \
 
 # Step 5: Collect system information
 run_step 5 $TOTAL_STEPS "Collect system information" \
-    "uname -a > $output_dir/system_info.txt && cat /proc/version >> $output_dir/system_info.txt"
+    "uname -a > $output_dir/system_info.log && \
+     cat /proc/version >> $output_dir/system_info.log && \
+     echo '=== Hostname Information ===' >> $output_dir/system_info.log && \
+     hostnamectl >> $output_dir/system_info.log 2>/dev/null || echo 'hostnamectl: not available' >> $output_dir/system_info.log && \
+     echo '=== Tool Availability ===' >> $output_dir/system_info.log && \
+     command -v cyclictest >> $output_dir/system_info.log && \
+     command -v stress >> $output_dir/system_info.log 2>/dev/null || echo 'stress: not available' >> $output_dir/system_info.log && \
+     echo 'User: root' >> $output_dir/system_info.log"
 
 # Step 6: Flame graph generation (security enhanced)
 echo "====================================="
