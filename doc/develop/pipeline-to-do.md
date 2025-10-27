@@ -5,6 +5,7 @@ This document outlines the progressive pressure testing strategy for systematica
 
 ## Related Documentation
 - **[Issues and Refinement Plan](./issues-to-do.md)** - Critical rt-tests usage errors and technical fixes
+- **[Embedded Testing Guide](./embedded-testing-guide.md)** - Embedded Linux RT performance testing with minimal tools
 
 ## Progressive Pressure Testing Strategy
 

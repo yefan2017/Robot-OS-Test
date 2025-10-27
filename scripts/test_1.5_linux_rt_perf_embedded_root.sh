@@ -130,7 +130,7 @@ echo ""
 
 # Step 1: Interrupt latency test (NO SUDO)
 run_step 1 $TOTAL_STEPS "Interrupt latency test" \
-    "cyclictest -m -p90 -h1000 -l100000 -i200 -D60 -q > $output_dir/latency.log"
+    "cyclictest -m -p90 -N -h1000 -l100000 -i200 -D60 -q > $output_dir/latency.log"
 
 # Step 2: Scheduling latency test (NO SUDO)  
 run_step 2 $TOTAL_STEPS "Scheduling latency test" \

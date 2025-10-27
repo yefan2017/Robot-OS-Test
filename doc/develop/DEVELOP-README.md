@@ -44,7 +44,21 @@ robot-os-test-dev   latest    622052159339   10 minutes ago   1.35GB
 - Docker testing ready
 - Execution commands and configuration files
 
-#### 3. [Issues and Refinement Plan](./issues-to-do.md)
+#### 3. [Embedded Testing Guide](./embedded-testing-guide.md)
+**Status:** ✅ **OPTIMIZED FOR EMBEDDED**  
+**Created:** 2025-10-27 16:39:09  
+**Updated:** 2025-10-27 16:41:19
+
+**Summary:** Embedded Linux RT performance testing optimized for minimal tools and root-only environments.
+
+**Key Content:**
+- Root-optimized script without sudo dependency
+- POSIX shell compliance for minimal environments
+- Docker test simulation commands
+- Script selection guide for different scenarios
+- Troubleshooting for embedded device constraints
+
+#### 4. [Issues and Refinement Plan](./issues-to-do.md)
 **Status:** ✅ **ISSUES RESOLVED**  
 **Created:** 2025-01-24 11:06:17  
 **Updated:** 2025-01-24 11:35:37

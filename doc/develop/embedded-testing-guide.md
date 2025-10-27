@@ -5,12 +5,30 @@ This guide provides instructions for running real-time performance tests on embe
 
 ## Available Scripts
 
-### 1. Embedded-Optimized Script
+### 1. Root-Optimized Embedded Script (Recommended)
+**File:** `scripts/test_1.5_linux_rt_perf_embedded_root.sh`
+
+**Requirements:**
+- ✅ `cyclictest` (essential, requires root privileges)
+- ✅ `stress` (optional, for basic stress testing)
+
+**Features:**
+- **No sudo required** - Assumes root user privileges
+- POSIX shell compliant (works with `/bin/sh`)
+- No external timeout dependency (uses shell-based timeout)
+- Graceful degradation for missing tools
+- Clear reporting of skipped tests
+- Automatic results packaging
+
+**Use when:** Running as root user on embedded devices without sudo
+
+### 2. Standard Embedded Script
 **File:** `scripts/test_1.5_linux_rt_perf_embedded.sh`
 
 **Requirements:**
-- ✅ `cyclictest` (essential)
+- ✅ `cyclictest` (essential, requires sudo for real-time scheduling)
 - ✅ `stress` (optional, for basic stress testing)
+- ✅ `sudo` (required for cyclictest)
 
 **Features:**
 - POSIX shell compliant (works with `/bin/sh`)
@@ -19,7 +37,9 @@ This guide provides instructions for running real-time performance tests on embe
 - Clear reporting of skipped tests
 - Automatic results packaging
 
-### 2. Full-Featured Script
+**Use when:** Running as non-root user with sudo privileges
+
+### 3. Full-Featured Script
 **File:** `scripts/test_1.5_linux_rt_perf.sh`
 
 **Requirements:**
@@ -29,10 +49,31 @@ This guide provides instructions for running real-time performance tests on embe
 - ✅ `stress-ng` (optional, for advanced stress testing)
 - ✅ `perf` (optional, for flame graphs)
 
+## Root User Requirements
+
+### Critical: cyclictest Requires Root Privileges
+**cyclictest needs root privileges for real-time scheduling.** Without root access, you'll see errors like:
+```
+Unable to change scheduling policy!
+Probably missing capabilities, either run as root or increase RLIMIT_RTPRIO limits.
+```
+
+### Script Selection Guide
+
+| Scenario | Recommended Script | Notes |
+|----------|-------------------|-------|
+| **Running as root** (no sudo) | `test_1.5_linux_rt_perf_embedded_root.sh` | No sudo dependency, assumes root privileges |
+| **Running as non-root with sudo** | `test_1.5_linux_rt_perf_embedded.sh` | Requires sudo for cyclictest |
+| **Development/testing** | `test_1.5_linux_rt_perf.sh` | Full feature set, requires all tools |
+
 ## Quick Start for Embedded Devices
 
-### Step 1: Verify Tool Availability
+### Step 1: Verify Tool Availability and Privileges
 ```bash
+# Check user privileges
+whoami
+# Should show 'root' for embedded devices without sudo
+
 # Check essential tools
 command -v cyclictest && echo "✓ cyclictest available"
 command -v stress && echo "✓ stress available" || echo "⚠ stress not available"
@@ -41,20 +82,32 @@ command -v stress && echo "✓ stress available" || echo "⚠ stress not availab
 command -v pip_stress && echo "✓ pip_stress available" || echo "❌ pip_stress not available"
 ```
 
-### Step 2: Run Embedded-Optimized Test
+### Step 2: Run Root-Optimized Test (Recommended for Embedded)
 ```bash
 # Make script executable
-chmod +x scripts/test_1.5_linux_rt_perf_embedded.sh
+chmod +x scripts/test_1.5_linux_rt_perf_embedded_root.sh
 
-# Run the test
-sh scripts/test_1.5_linux_rt_perf_embedded.sh
+# Run the test as root
+sh scripts/test_1.5_linux_rt_perf_embedded_root.sh
 ```
 
 ### Step 3: View Results
 ```bash
 # Extract and view results
-tar -xzf linux_rt_perf_embedded_*.tar.gz
-cat linux_rt_perf_embedded_*/results.log
+tar -xzf linux_rt_perf_embedded_root_*.tar.gz
+cat linux_rt_perf_embedded_root_*/results.log
+```
+
+## Docker Test Simulation
+
+For development and testing, you can simulate embedded device testing using Docker:
+
+```bash
+# Test cyclictest with root privileges in Docker
+docker run --rm -it --privileged --user root -v $(pwd):/workspace -w /workspace robot-os-test-dev:latest cyclictest -m -p90 -h1000 -l1000 -i200 -D5 -q
+
+# Run full root-optimized script in Docker
+docker run --rm -it --privileged --user root -v $(pwd):/workspace -w /workspace robot-os-test-dev:latest sh scripts/test_1.5_linux_rt_perf_embedded_root.sh
 ```
 
 ## What Gets Tested

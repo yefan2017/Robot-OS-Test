@@ -5,6 +5,7 @@
 
 # Gauge - log files dir
 logs
+*.log
 
 # Gauge - reports dir
 reports
