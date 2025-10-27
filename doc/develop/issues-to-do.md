@@ -3,6 +3,11 @@
 ## Overview
 This document identifies critical errors in the current rt-tests usage within the robot-os-test project that could compromise test results and provides a comprehensive refinement plan.
 
+## Manual Add:
+```bash
+$ sar --help
+```
+
 ## Critical Issues Identified
 
 ### 1. Priority 99 Usage Error

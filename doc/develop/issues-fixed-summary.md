@@ -56,6 +56,29 @@ This document summarizes all critical issues that have been fixed in the robot-o
   - `templates/tool_configs/test_commands.json` (affinity parameters)
 - **Impact:** Improved deterministic performance (requires manual kernel configuration)
 
+### 6. Chinese Text in Bash Scripts
+**Status:** ✅ **FIXED**
+- **Problem:** Chinese text in bash scripts causing compatibility issues with Ubuntu Linux
+- **Solution:** Converted all Chinese text to pure English for better international compatibility
+- **Files Modified:**
+  - `scripts/test_1.5_linux_rt_perf.sh` - Complete Chinese to English conversion
+- **Impact:** Better compatibility with international systems, easier debugging, and improved readability
+- **Key Translations Applied:**
+  - `步骤` → `Step`
+  - `开始` → `Starting`
+  - `执行命令` → `Executing command`
+  - `完成` → `Completed`
+  - `失败` → `Failed`
+  - `中断延迟测试` → `Interrupt latency test`
+  - `调度延迟测试` → `Scheduling latency test`
+  - `优先级反转测试` → `Priority inversion test`
+  - `IPC消息延迟测试` → `IPC message latency test`
+  - `收集系统信息` → `Collect system information`
+  - `火焰图生成` → `Flame graph generation`
+  - `打包测试结果` → `Packaging test results`
+  - `错误` → `Error`
+  - `警告` → `Warning`
+
 ## Implementation Files Created/Modified
 
 ### Core Implementation Files
