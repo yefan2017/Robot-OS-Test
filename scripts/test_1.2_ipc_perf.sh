@@ -189,7 +189,7 @@ run_step 6 $TOTAL_STEPS "Generate results summary" \
      echo 'Pipes: Available' >> $output_dir/results.log && \
      echo 'Shared Memory: Available' >> $output_dir/results.log && \
      echo '' >> $output_dir/results.log && \
-     echo '=== Baseline IPC Performance (cyclictest under stress) ===' >> $output_dir/results.log && \
+     echo '=== Baseline IPC Performance (cyclictest -N under stress) ===' >> $output_dir/results.log && \
      grep -E '(Max|Avg|Min) Latencies' $output_dir/ipc_baseline.log >> $output_dir/results.log 2>/dev/null || echo 'No baseline data extracted' >> $output_dir/results.log && \
      echo '' >> $output_dir/results.log && \
      echo '=== Performance Validation ===' >> $output_dir/results.log && \
