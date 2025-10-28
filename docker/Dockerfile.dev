@@ -31,6 +31,7 @@ RUN apt-get update && apt-get install -y \
 RUN apt-get update && apt-get install -y \
     rt-tests \
     stress-ng \
+    stress \
     linux-tools-common \
     strace \
     ltrace \
