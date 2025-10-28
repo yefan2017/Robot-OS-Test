@@ -136,7 +136,7 @@ run_step 2 $TOTAL_STEPS "Scheduling latency test" \
 # Step 3: Basic stress test (if stress available)
 if command -v stress > /dev/null 2>&1; then
     run_step 3 $TOTAL_STEPS "Basic system stress test" \
-        "sudo stress --cpu 2 --timeout 30 > $output_dir/stress.log 2>&1"
+        "sudo stress --cpu 1 --vm 1 --vm-bytes 64M --io 1 --timeout 30 > $output_dir/stress.log 2>&1"
 else
     echo "====================================="
     echo "Step 3/$TOTAL_STEPS | 75%"
@@ -148,13 +148,13 @@ fi
 
 # Step 4: Collect system information
 run_step 4 $TOTAL_STEPS "Collect system information" \
-    "uname -a > $output_dir/system_info.log && \
-     cat /proc/version >> $output_dir/system_info.log && \
-     echo '=== Hostname Information ===' >> $output_dir/system_info.log && \
-     hostnamectl >> $output_dir/system_info.log 2>/dev/null || echo 'hostnamectl: not available' >> $output_dir/system_info.log && \
-     echo '=== Tool Availability ===' >> $output_dir/system_info.log && \
-     command -v cyclictest >> $output_dir/system_info.log && \
-     command -v stress >> $output_dir/system_info.log 2>/dev/null || echo 'stress: not available' >> $output_dir/system_info.log && \
+    "uname -a > $output_dir/system_info.log; \
+     cat /proc/version >> $output_dir/system_info.log 2>/dev/null || echo '/proc/version: not available' >> $output_dir/system_info.log; \
+     echo '=== Hostname Information ===' >> $output_dir/system_info.log; \
+     /usr/bin/hostnamectl >> $output_dir/system_info.log 2>/dev/null || echo 'hostnamectl: not available' >> $output_dir/system_info.log; \
+     echo '=== Tool Availability ===' >> $output_dir/system_info.log; \
+     command -v cyclictest >> $output_dir/system_info.log; \
+     command -v stress >> $output_dir/system_info.log 2>/dev/null || echo 'stress: not available' >> $output_dir/system_info.log; \
      echo 'User: root' >> $output_dir/system_info.log"
 
 # Generate results summary
