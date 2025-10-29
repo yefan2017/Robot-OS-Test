@@ -37,8 +37,9 @@ echo "✓ cyclictest available"
 
 # Optional tools
 check_optional_tool stress
-check_optional_tool hackbench
-check_optional_tool pip_stress
+check_optional_tool pmqtest
+check_optional_tool pi_stress
+check_optional_tool ptsematest
 check_optional_tool perf
 check_optional_tool stress-ng
 check_optional_tool timeout
@@ -118,14 +119,13 @@ run_step() {
 }
 
 # Define total number of steps
-TOTAL_STEPS=4
+TOTAL_STEPS=6
 
 echo ""
 echo "=== Test Configuration ==="
 echo "User: root (no sudo required)"
-echo "Available tools: cyclictest $(command -v stress >/dev/null && echo "+ stress")"
-echo "Missing tools: pip_stress, stress-ng, timeout, perf"
-echo "Skipped tests: Priority inversion, IPC latency, Flame graphs"
+echo "Available tools: cyclictest $(command -v stress >/dev/null && echo "+ stress") $(command -v pmqtest >/dev/null && echo "+ pmqtest") $(command -v pi_stress >/dev/null && echo "+ pi_stress") $(command -v ptsematest >/dev/null && echo "+ ptsematest")"
+echo "Missing tools: $(command -v pmqtest >/dev/null || echo "pmqtest") $(command -v pi_stress >/dev/null || echo "pi_stress") $(command -v ptsematest >/dev/null || echo "ptsematest")"
 echo ""
 
 # Step 1: Interrupt latency test (NO SUDO)
@@ -136,21 +136,127 @@ run_step 1 $TOTAL_STEPS "Interrupt latency test" \
 run_step 2 $TOTAL_STEPS "Scheduling latency test" \
     "cyclictest -t5 -m -p95 -N -i1000 -l100000 > $output_dir/sched_latency.log"
 
-# Step 3: Basic stress test (if stress available, NO SUDO)
+# Detect rt-tests version for compatibility
+detect_rt_tests_version() {
+    if command -v pmqtest > /dev/null 2>&1; then
+        # Try to get version info from pmqtest
+        if pmqtest --help 2>&1 | grep -q "V 1.00"; then
+            echo "1.0"
+        elif pmqtest --help 2>&1 | grep -q "V 1.50"; then
+            echo "1.5"
+        elif pmqtest --help 2>&1 | grep -q "\-D"; then
+            echo "1.5+"
+        else
+            echo "1.0"  # Default to 1.0 if can't determine
+        fi
+    else
+        echo "not_found"
+    fi
+}
+
+# Get pmqtest command based on version
+get_pmqtest_command() {
+    local version=$1
+    case "$version" in
+        "1.5"|"1.5+")
+            echo "pmqtest -t 5 -p 99 -D 5"
+            ;;
+        "1.0")
+            echo "pmqtest -t 5 -p 99"
+            ;;
+        *)
+            echo ""
+            ;;
+    esac
+}
+
+# Get pi_stress command based on version
+get_pi_stress_command() {
+    local version=$1
+    case "$version" in
+        "1.5"|"1.5+")
+            echo "pi_stress -t 10 -i 100 -l 1000"
+            ;;
+        "1.0")
+            echo "pi_stress --groups=10 --inversions=100 --duration=10"
+            ;;
+        *)
+            echo ""
+            ;;
+    esac
+}
+
+# Step 3: Priority inversion test (if pi_stress available, NO SUDO)
+if command -v pi_stress > /dev/null 2>&1; then
+    rt_version=$(detect_rt_tests_version)
+    pi_stress_cmd=$(get_pi_stress_command "$rt_version")
+    
+    echo "Detected rt-tests version: $rt_version"
+    echo "Using pi_stress command: $pi_stress_cmd"
+    
+    run_step 3 $TOTAL_STEPS "Priority inversion test" \
+        "$pi_stress_cmd > $output_dir/priority_inversion.log 2>&1"
+else
+    echo "====================================="
+    echo "Step 3/$TOTAL_STEPS | 50%"
+    echo "Starting: Priority inversion test"
+    echo "⚠ SKIPPED: pi_stress tool not available"
+    echo "====================================="
+    echo
+fi
+
+# Step 4: IPC message latency test (if pmqtest available, NO SUDO)
+if command -v pmqtest > /dev/null 2>&1; then
+    echo "====================================="
+    echo "Step 4/$TOTAL_STEPS | 67%"
+    echo "Starting: IPC message latency test"
+    echo "Testing with shorter timeout for version compatibility"
+    echo "====================================="
+    echo
+    
+    rt_version=$(detect_rt_tests_version)
+    pmqtest_cmd=$(get_pmqtest_command "$rt_version")
+    
+    echo "Detected rt-tests version: $rt_version"
+    echo "Using pmqtest command: $pmqtest_cmd"
+    
+    # Use shell_timeout directly like in IPC test
+    shell_timeout 10 "$pmqtest_cmd" > "$output_dir/ipc_message_latency.log" 2>&1
+    if [ $? -eq 0 ]; then
+        echo "✔ IPC message latency test completed"
+        # Extract timing information
+        MAX_IPC=$(grep -o 'Max[[:space:]]*[0-9]\+' "$output_dir/ipc_message_latency.log" | head -1 | grep -o '[0-9]\+' 2>/dev/null || echo "N/A")
+        AVG_IPC=$(grep -o 'Avg[[:space:]]*[0-9]\+' "$output_dir/ipc_message_latency.log" | head -1 | grep -o '[0-9]\+' 2>/dev/null || echo "N/A")
+        echo "  Max delay: ${MAX_IPC}μs, Avg delay: ${AVG_IPC}μs"
+    else
+        echo "✘ IPC message latency test failed or timed out"
+    fi
+    echo "====================================="
+    echo
+else
+    echo "====================================="
+    echo "Step 4/$TOTAL_STEPS | 67%"
+    echo "Starting: IPC message latency test"
+    echo "⚠ SKIPPED: pmqtest tool not available"
+    echo "====================================="
+    echo
+fi
+
+# Step 5: Basic stress test (if stress available, NO SUDO)
 if command -v stress > /dev/null 2>&1; then
-    run_step 3 $TOTAL_STEPS "Basic system stress test" \
+    run_step 5 $TOTAL_STEPS "Basic system stress test" \
         "stress --cpu 1 --vm 1 --vm-bytes 64M --io 1 --timeout 30 > $output_dir/stress.log 2>&1"
 else
     echo "====================================="
-    echo "Step 3/$TOTAL_STEPS | 75%"
+    echo "Step 5/$TOTAL_STEPS | 83%"
     echo "Starting: Basic system stress test"
     echo "⚠ SKIPPED: stress tool not available"
     echo "====================================="
     echo
 fi
 
-# Step 4: Collect system information
-run_step 4 $TOTAL_STEPS "Collect system information" \
+# Step 6: Collect system information
+run_step 6 $TOTAL_STEPS "Collect system information" \
     "uname -a > $output_dir/system_info.log; \
      cat /proc/version >> $output_dir/system_info.log 2>/dev/null || echo '/proc/version: not available' >> $output_dir/system_info.log; \
      echo '=== Hostname Information ===' >> $output_dir/system_info.log; \
@@ -158,6 +264,9 @@ run_step 4 $TOTAL_STEPS "Collect system information" \
      echo '=== Tool Availability ===' >> $output_dir/system_info.log; \
      command -v cyclictest >> $output_dir/system_info.log; \
      command -v stress >> $output_dir/system_info.log 2>/dev/null || echo 'stress: not available' >> $output_dir/system_info.log; \
+     command -v pmqtest >> $output_dir/system_info.log 2>/dev/null || echo 'pmqtest: not available' >> $output_dir/system_info.log; \
+     command -v pi_stress >> $output_dir/system_info.log 2>/dev/null || echo 'pi_stress: not available' >> $output_dir/system_info.log; \
+     command -v ptsematest >> $output_dir/system_info.log 2>/dev/null || echo 'ptsematest: not available' >> $output_dir/system_info.log; \
      echo 'User: root' >> $output_dir/system_info.log"
 
 # Generate results summary
@@ -167,27 +276,49 @@ echo "Timestamp: $(date)" >> "$output_dir/results.log"
 echo "User: root (no sudo)" >> "$output_dir/results.log"
 echo "==================================" >> "$output_dir/results.log"
 
-# Extract latency metrics
+# Extract latency metrics and report 4 target time values
+echo "" >> "$output_dir/results.log"
+echo "=== 4 Target Time Values ===" >> "$output_dir/results.log"
+
+# 1. Interrupt latency (target: ≤150μs)
 if [ -f "$output_dir/latency.log" ]; then
-    echo "" >> "$output_dir/results.log"
-    echo "=== Interrupt Latency Results ===" >> "$output_dir/results.log"
-    grep -E "(Max|Avg|Min) Latencies" "$output_dir/latency.log" >> "$output_dir/results.log" 2>/dev/null || \
-    echo "No latency data extracted" >> "$output_dir/results.log"
+    AVG_INTERRUPT=$(grep "Avg Latencies" "$output_dir/latency.log" | awk '{print $3}')
+    echo "1. Average interrupt latency: ${AVG_INTERRUPT:-N/A}μs (target: ≤150μs)" >> "$output_dir/results.log"
+else
+    echo "1. Average interrupt latency: N/A (target: ≤150μs)" >> "$output_dir/results.log"
 fi
 
+# 2. Scheduling latency (target: ≤50μs)
 if [ -f "$output_dir/sched_latency.log" ]; then
-    echo "" >> "$output_dir/results.log"
-    echo "=== Scheduling Latency Results ===" >> "$output_dir/results.log"
-    grep -E "(Max|Avg|Min) Latencies" "$output_dir/sched_latency.log" >> "$output_dir/results.log" 2>/dev/null || \
-    echo "No scheduling latency data extracted" >> "$output_dir/results.log"
+    MAX_SCHED=$(grep "Max Latencies" "$output_dir/sched_latency.log" | awk '{print $3}')
+    echo "2. Maximum scheduling latency: ${MAX_SCHED:-N/A}μs (target: ≤50μs)" >> "$output_dir/results.log"
+else
+    echo "2. Maximum scheduling latency: N/A (target: ≤50μs)" >> "$output_dir/results.log"
+fi
+
+# 3. Priority inversion latency (target: ≤150μs)
+if [ -f "$output_dir/priority_inversion.log" ]; then
+    MAX_INVERSION=$(grep -o "max latency: [0-9]\+" "$output_dir/priority_inversion.log" | awk '{print $3}' | head -1)
+    echo "3. Maximum priority inversion latency: ${MAX_INVERSION:-N/A}μs (target: ≤150μs)" >> "$output_dir/results.log"
+else
+    echo "3. Maximum priority inversion latency: N/A (target: ≤150μs)" >> "$output_dir/results.log"
+fi
+
+# 4. IPC message latency (target: ≤200μs)
+if [ -f "$output_dir/ipc_message_latency.log" ]; then
+    MAX_IPC=$(grep -o "Max[[:space:]]*[0-9]\+" "$output_dir/ipc_message_latency.log" | head -1 | grep -o '[0-9]\+')
+    echo "4. Maximum IPC message latency: ${MAX_IPC:-N/A}μs (target: ≤200μs)" >> "$output_dir/results.log"
+else
+    echo "4. Maximum IPC message latency: N/A (target: ≤200μs)" >> "$output_dir/results.log"
 fi
 
 # Add skipped tests information
 echo "" >> "$output_dir/results.log"
 echo "=== Skipped Tests ===" >> "$output_dir/results.log"
-echo "Priority inversion test: Requires pip_stress" >> "$output_dir/results.log"
-echo "IPC message latency test: Requires pip_stress" >> "$output_dir/results.log"
-echo "Flame graph generation: Requires perf and stress-ng" >> "$output_dir/results.log"
+echo "Priority inversion test: $(command -v pi_stress >/dev/null && echo "Available" || echo "pi_stress not available")" >> "$output_dir/results.log"
+echo "IPC message latency test: $(command -v pmqtest >/dev/null && echo "Available" || echo "pmqtest not available")" >> "$output_dir/results.log"
+echo "POSIX mutex test: $(command -v ptsematest >/dev/null && echo "Available" || echo "ptsematest not available")" >> "$output_dir/results.log"
+echo "Flame graph generation: $(command -v perf >/dev/null && echo "Available" || echo "perf not available")" >> "$output_dir/results.log"
 
 # Package results
 echo "====================================="
@@ -199,8 +330,8 @@ echo ""
 echo "=== Test Completed ==="
 echo "Results packaged: $output_dir.tar.gz"
 echo "User: root (no sudo required)"
-echo "Available tools used: cyclictest $(command -v stress >/dev/null && echo "+ stress")"
-echo "Skipped tests: Priority inversion, IPC latency, Flame graphs"
+echo "Available tools used: cyclictest $(command -v stress >/dev/null && echo "+ stress") $(command -v pmqtest >/dev/null && echo "+ pmqtest") $(command -v pi_stress >/dev/null && echo "+ pi_stress") $(command -v ptsematest >/dev/null && echo "+ ptsematest")"
+echo "Skipped tests: Flame graphs"
 echo ""
 echo "Test metadata:"
 echo "  - Test: linux_rt_perf_embedded_root"

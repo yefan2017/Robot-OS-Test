@@ -18,16 +18,18 @@
 * Verify maximum latency less than or equal to 50μs
 
 ## Test priority inversion
-* Run hackbench with strace monitoring
-* Measure lock wait times
+* Run pi_stress test with 10 threads and 1000 iterations
+* Measure priority inheritance performance
 * Verify maximum priority inversion less than or equal to 150μs
+* (Optional) Monitor with strace/ftrace for detailed analysis
 
 ## Test IPC message latency
-* Run pip_stress test with 1000 iterations
-* Measure message latency
+* Run pmqtest with 5 threads at priority 99
+* Measure POSIX message queue latency
 * Verify maximum message latency less than or equal to 200μs
+* (Optional) Monitor with perf for performance analysis
 
 ## Generate report
 * Collect all test results
-* Generate HTML performance report
-* Save test data to JSON file
+* Gauge generate HTML performance report
+* Save test data to JSON/JSONL file

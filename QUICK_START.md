@@ -122,27 +122,39 @@ cd docker
 
 ### Step 1: Environment Preparation
 ```bash
-# Activate Python environment
-source ~/Documents/Gitlab/token_python_test/datatrove_test/.venv/bin/activate
-
 # Navigate to project
 cd ~/Documents/Gitlab/robot-os-test
 ```
 
 ### Step 2: Choose Testing Method
 
-**Option A - Quick Docker Test:**
+**Option A - Quick Docker Embedded Test (Recommended):**
+*[See detailed documentation in README.md - 嵌入式Linux实时性能测试脚本](#)*
+
+```bash
+# Linux RT Performance Test (Embedded Root)
+docker run --rm -it --privileged --user root -v $(pwd):/workspace -w /workspace robot-os-test-dev-embedded:latest sh scripts/test_1.5_linux_rt_perf_embedded_root.sh
+
+# IPC Performance Test (Embedded Root)
+docker run --rm -it --privileged --user root -v $(pwd):/workspace -w /workspace robot-os-test-dev-embedded:latest sh scripts/test_1.2_ipc_perf_embedded_root.sh
+
+# Fix file ownership after Docker tests
+sudo chown -R $USER:$USER linux_rt_perf_embedded_root_*/
+sudo chown -R $USER:$USER ipc_perf_embedded_root_*/
+```
+
+**Option B - Standard Docker Test:**
 ```bash
 cd docker
 ./run-tests.sh run rt-perf
 ```
 
-**Option B - Gauge Specification Test:**
+**Option C - Gauge Specification Test:**
 ```bash
 ./run_gauge.sh
 ```
 
-**Option C - Remote WSL Test:**
+**Option D - Remote WSL Test:**
 ```bash
 python run_demo.py --remote-shell --wsl
 ```

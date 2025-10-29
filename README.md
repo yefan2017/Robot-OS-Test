@@ -1,6 +1,8 @@
 # 项目设计与功能概览
 
-## Quick Start: Gauge Test 模式
+## Quick Start: Docker Shell 模式
+
+*[For detailed quick testing pipeline, see QUICK_START.md - Quick Testing Pipeline](#)*
 
 run_gauge.sh
 ```bash
@@ -222,7 +224,70 @@ graph TD
     N[测试入口2: run_demo.py] --> D
     N ---> O[remote shell]
     O ---> M
+    P[测试入口3: scripts/test_*_embedded_root.sh] --> O
 ```
+
+## 嵌入式Linux实时性能测试脚本
+
+### 测试入口3: scripts/test_*_embedded_root.sh
+
+专门为嵌入式环境优化的实时性能测试脚本，无需sudo权限，直接在root用户下运行。
+
+#### 主要测试脚本
+
+**Linux RT性能测试 (嵌入式根用户):**
+```bash
+# 使用Docker嵌入式环境运行
+docker run --rm -it --privileged --user root -v $(pwd):/workspace -w /workspace robot-os-test-dev-embedded:latest sh scripts/test_1.5_linux_rt_perf_embedded_root.sh
+
+# 修复文件所有权
+sudo chown -R $USER:$USER linux_rt_perf_embedded_root_*/
+```
+
+**IPC性能测试 (嵌入式根用户):**
+```bash
+# 使用Docker嵌入式环境运行
+docker run --rm -it --privileged --user root -v $(pwd):/workspace -w /workspace robot-os-test-dev-embedded:latest sh scripts/test_1.2_ipc_perf_embedded_root.sh
+
+# 修复文件所有权
+sudo chown -R $USER:$USER ipc_perf_embedded_root_*/
+```
+
+#### 关键特性
+
+- **无需sudo**: 直接在root用户下运行，适合嵌入式环境
+- **版本兼容**: 自动检测rt-tests版本 (1.0 vs 1.5+)，使用兼容的命令参数
+- **目标时间值**: 精确测量关键实时性能指标
+- **工具检测**: Shell处理缺失工具，继续可用测试
+- **超时保护**: 内置shell超时机制，防止测试卡死
+
+#### 工具兼容性
+
+- **rt-tests 1.0**: 使用 `pi_stress --groups=10 --inversions=100 --duration=10` 和 `pmqtest -t 5 -p 99`
+- **rt-tests 1.5+**: 使用 `pi_stress -t 10 -i 100 -l 1000` 和 `pmqtest -t 5 -p 99 -D 5`
+- **自动检测**: 脚本自动检测版本并使用兼容命令
+
+#### 测试流程
+
+```mermaid
+graph TD
+    A[开始测试] --> B[工具可用性检查]
+    B --> C[中断延迟测试]
+    C --> D[调度延迟测试]
+    D --> E[优先级反转测试]
+    E --> F[IPC消息延迟测试]
+    F --> H[系统信息收集]
+    H --> I[结果打包]
+    I --> J[Log报告]
+```
+
+#### 优势
+
+- **嵌入式友好**: 最小化工具依赖，仅需rt-tests和stress/stress-ng
+- **版本感知**: 自动适应不同rt-tests版本(V 1.00,1.50)
+- **结果清晰**: 直接报告关键性能
+- **快速执行**: ~5分钟
+- **容器化**: Docker嵌入式环境中Develop Shell
 
 ## 工具参数数据库
 
@@ -244,12 +309,14 @@ graph TD
 #### 观察
 
 内核微观
-* perf 
+* perf
+* ftrace 
 
 系统介观
 * vmstat
 * top
 * dmsg log
+* strace
 
 网络工具
 * iperf3
@@ -275,6 +342,8 @@ graph TD
     F --> G[Open report in browser]
 
 ```
+
+### 嵌入式Linux实时性能测试脚本
 
 ### 数据分析与可视化
 

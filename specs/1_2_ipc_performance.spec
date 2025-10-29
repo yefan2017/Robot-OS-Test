@@ -12,7 +12,8 @@
 * Verify response received correctly
 
 ## Measure IPC latency under normal load
-* Run IPC latency test with 128-byte messages
+* Run pmqtest with 128-byte messages and priority 99
+* Run ptsematest for POSIX mutex synchronization latency
 * Repeat test 1000 times
 * Record minimum, average, and maximum latency
 * Verify P99 latency less than 15μs
@@ -20,11 +21,11 @@
 ## Measure IPC latency under stress load
 * Start CPU stress with: \"stress-ng --cpu 4\"
 * Start memory stress with: \"stress-ng --vm 2\"
-* Repeat IPC latency test 1000 times
+* Repeat IPC latency test with pmqtest and ptsematest 1000 times
 * Verify P99 latency less than 15μs under stress
 
 ## Verify process priority handling
 * Start 99 cyclictest processes with priorities 1-99
 * Verify all processes are running
-* Monitor priority inversion events
+* Run pi_stress test to monitor priority inversion events
 * Verify no priority inversion exceeds 150μs

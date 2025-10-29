@@ -19,13 +19,16 @@ check_optional_tool() {
 
 # Essential tools (exit if missing)
 check_tool cyclictest
-check_tool pip_stress
 check_tool timeout
 
 # Optional tools (warn but continue)
-check_optional_tool hackbench
+check_optional_tool pmqtest
+check_optional_tool pi_stress
+check_optional_tool ptsematest
 check_optional_tool perf
 check_optional_tool stress-ng
+check_optional_tool strace
+check_optional_tool ftrace
 
 # Create timestamped output directory
 timestamp=$(date +%Y%m%d_%H%M%S)
@@ -76,19 +79,80 @@ run_step 1 $TOTAL_STEPS "Interrupt latency test" \
 run_step 2 $TOTAL_STEPS "Scheduling latency test" \
     "sudo cyclictest -t5 -m -p95 -N -i1000 -l100000 > $output_dir/sched_latency.log"
 
+# Detect rt-tests version for compatibility
+detect_rt_tests_version() {
+    if command -v pmqtest > /dev/null 2>&1; then
+        # Try to get version info from pmqtest
+        if pmqtest --help 2>&1 | grep -q "V 1.00"; then
+            echo "1.0"
+        elif pmqtest --help 2>&1 | grep -q "V 1.50"; then
+            echo "1.5"
+        elif pmqtest --help 2>&1 | grep -q "\-D"; then
+            echo "1.5+"
+        else
+            echo "1.0"  # Default to 1.0 if can't determine
+        fi
+    else
+        echo "not_found"
+    fi
+}
+
+# Get pmqtest command based on version
+get_pmqtest_command() {
+    local version=$1
+    case "$version" in
+        "1.5"|"1.5+")
+            echo "pmqtest -t 5 -p 99 -D 5"
+            ;;
+        "1.0")
+            echo "pmqtest -t 5 -p 99"
+            ;;
+        *)
+            echo ""
+            ;;
+    esac
+}
+
+# Get pi_stress command based on version
+get_pi_stress_command() {
+    local version=$1
+    case "$version" in
+        "1.5"|"1.5+")
+            echo "pi_stress -t 10 -i 100 -l 1000"
+            ;;
+        "1.0")
+            echo "pi_stress --groups=10 --inversions=100 --duration=10"
+            ;;
+        *)
+            echo ""
+            ;;
+    esac
+}
+
 # Step 3: Priority inversion test
 run_priority_inversion_test() {
-    # Run priority inversion test with real-time latency monitoring
-    sudo cyclictest -m -p95 -D 30s -i 1000 -H 10000 -q > "$output_dir/priority_inversion_latency.log" &
-    stress_pid=$!
-    sudo pip_stress --lock-test -i 1000 > "$output_dir/priority_inversion.log"
-    kill "$stress_pid" 2>/dev/null || true
-    
-    # Extract key metrics
-    MAX_INVERSION=$(grep "Max Latencies" "$output_dir/priority_inversion_latency.log" | awk '{print $3}')
-    AVG_INVERSION=$(grep "Avg Latencies" "$output_dir/priority_inversion_latency.log" | awk '{print $3}')
-    echo "Maximum priority inversion latency: ${MAX_INVERSION}μs" | tee -a "$output_dir/results.log"
-    echo "Average priority inversion latency: ${AVG_INVERSION}μs" | tee -a "$output_dir/results.log"
+    if command -v pi_stress > /dev/null 2>&1; then
+        rt_version=$(detect_rt_tests_version)
+        pi_stress_cmd=$(get_pi_stress_command "$rt_version")
+        
+        echo "Detected rt-tests version: $rt_version"
+        echo "Using pi_stress command: $pi_stress_cmd"
+        
+        echo "Running pi_stress test..."
+        sudo $pi_stress_cmd > "$output_dir/priority_inversion.log" 2>&1
+        
+        # Extract priority inversion metrics
+        if [ -f "$output_dir/priority_inversion.log" ]; then
+            MAX_INVERSION=$(grep -o "max latency: [0-9]\+" "$output_dir/priority_inversion.log" | awk '{print $3}' | head -1)
+            AVG_INVERSION=$(grep -o "avg latency: [0-9]\+" "$output_dir/priority_inversion.log" | awk '{print $3}' | head -1)
+            echo "Maximum priority inversion latency: ${MAX_INVERSION:-N/A}μs" | tee -a "$output_dir/results.log"
+            echo "Average priority inversion latency: ${AVG_INVERSION:-N/A}μs" | tee -a "$output_dir/results.log"
+        else
+            echo "Priority inversion test: No data extracted" | tee -a "$output_dir/results.log"
+        fi
+    else
+        echo "Priority inversion test: pi_stress not available" | tee -a "$output_dir/results.log"
+    fi
 }
 
 run_step 3 $TOTAL_STEPS "Priority inversion test" \
@@ -96,17 +160,28 @@ run_step 3 $TOTAL_STEPS "Priority inversion test" \
 
 # Step 4: IPC message latency test
 run_ipc_test() {
-    # Run IPC test with real-time latency monitoring
-    sudo cyclictest -m -p95 -D 30s -i 1000 -H 10000 -q > "$output_dir/ipc_latency.log" &
-    stress_pid=$!
-    sudo pip_stress -i 1000 > "$output_dir/ipc.log"
-    kill "$stress_pid" 2>/dev/null || true
-    
-    # Extract key metrics
-    MAX_IPC=$(grep "Max Latencies" "$output_dir/ipc_latency.log" | awk '{print $3}')
-    AVG_IPC=$(grep "Avg Latencies" "$output_dir/ipc_latency.log" | awk '{print $3}')
-    echo "Maximum IPC latency: ${MAX_IPC}μs" | tee -a "$output_dir/results.log"
-    echo "Average IPC latency: ${AVG_IPC}μs" | tee -a "$output_dir/results.log"
+    if command -v pmqtest > /dev/null 2>&1; then
+        rt_version=$(detect_rt_tests_version)
+        pmqtest_cmd=$(get_pmqtest_command "$rt_version")
+        
+        echo "Detected rt-tests version: $rt_version"
+        echo "Using pmqtest command: $pmqtest_cmd"
+        
+        echo "Running pmqtest for IPC message latency..."
+        sudo $pmqtest_cmd > "$output_dir/ipc_message_latency.log" 2>&1
+        
+        # Extract IPC message latency metrics
+        if [ -f "$output_dir/ipc_message_latency.log" ]; then
+            MAX_IPC=$(grep -o "Max[[:space:]]*[0-9]\+" "$output_dir/ipc_message_latency.log" | head -1 | grep -o '[0-9]\+')
+            AVG_IPC=$(grep -o "Avg[[:space:]]*[0-9]\+" "$output_dir/ipc_message_latency.log" | head -1 | grep -o '[0-9]\+')
+            echo "Maximum IPC message latency: ${MAX_IPC:-N/A}μs" | tee -a "$output_dir/results.log"
+            echo "Average IPC message latency: ${AVG_IPC:-N/A}μs" | tee -a "$output_dir/results.log"
+        else
+            echo "IPC message latency test: No data extracted" | tee -a "$output_dir/results.log"
+        fi
+    else
+        echo "IPC message latency test: pmqtest not available" | tee -a "$output_dir/results.log"
+    fi
 }
 
 run_step 4 $TOTAL_STEPS "IPC message latency test" \
