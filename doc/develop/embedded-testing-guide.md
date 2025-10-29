@@ -5,7 +5,49 @@ This guide provides instructions for running real-time performance tests on embe
 
 ## Available Scripts
 
-### 1. Root-Optimized Embedded Script (Recommended)
+### 1. IPC Performance Test Scripts
+
+#### Root-Optimized Embedded IPC Test
+**File:** `scripts/test_1.2_ipc_perf_embedded_root.sh`
+
+**Requirements:**
+- ✅ `cyclictest` (essential, requires root privileges)
+- ✅ `stress` or `stress-ng` (optional, for stress testing)
+- ✅ `pmqtest` (optional, for message queue testing)
+- ✅ `pip_stress` (optional, for pipe testing)
+
+**Features:**
+- **Version Compatibility**: Automatic detection of rt-tests version (1.0 vs 1.5+)
+- **No sudo required** - Assumes root user privileges
+- POSIX shell compliant (works with `/bin/sh`)
+- No external timeout dependency (uses shell-based timeout)
+- Graceful degradation for missing tools
+- Clear reporting of skipped tests
+- Automatic results packaging
+- Enhanced shared memory testing
+
+**Use when:** Testing IPC performance on embedded devices as root user
+
+#### Standard IPC Performance Test
+**File:** `scripts/test_1.2_ipc_perf.sh`
+
+**Requirements:**
+- ✅ `cyclictest` (essential)
+- ✅ `stress` (essential for stress testing)
+- ✅ `pmqtest` (optional, for message queue testing)
+- ✅ `pip_stress` (optional, for pipe testing)
+
+**Features:**
+- **Version Compatibility**: Automatic detection of rt-tests version
+- Enhanced error handling and logging
+- Comprehensive IPC mechanism testing
+- Structured output format
+
+**Use when:** Development and testing with full tool availability
+
+### 2. Real-Time Performance Test Scripts
+
+#### Root-Optimized Embedded Script (Recommended)
 **File:** `scripts/test_1.5_linux_rt_perf_embedded_root.sh`
 
 **Requirements:**
@@ -22,7 +64,7 @@ This guide provides instructions for running real-time performance tests on embe
 
 **Use when:** Running as root user on embedded devices without sudo
 
-### 2. Standard Embedded Script
+#### Standard Embedded Script
 **File:** `scripts/test_1.5_linux_rt_perf_embedded.sh`
 
 **Requirements:**
@@ -39,7 +81,7 @@ This guide provides instructions for running real-time performance tests on embe
 
 **Use when:** Running as non-root user with sudo privileges
 
-### 3. Full-Featured Script
+#### Full-Featured Script
 **File:** `scripts/test_1.5_linux_rt_perf.sh`
 
 **Requirements:**
@@ -62,9 +104,11 @@ Probably missing capabilities, either run as root or increase RLIMIT_RTPRIO limi
 
 | Scenario | Recommended Script | Notes |
 |----------|-------------------|-------|
-| **Running as root** (no sudo) | `test_1.5_linux_rt_perf_embedded_root.sh` | No sudo dependency, assumes root privileges |
+| **IPC Testing as root** (no sudo) | `test_1.2_ipc_perf_embedded_root.sh` | IPC performance testing, assumes root privileges |
+| **Real-time testing as root** (no sudo) | `test_1.5_linux_rt_perf_embedded_root.sh` | Real-time performance testing, assumes root privileges |
 | **Running as non-root with sudo** | `test_1.5_linux_rt_perf_embedded.sh` | Requires sudo for cyclictest |
-| **Development/testing** | `test_1.5_linux_rt_perf.sh` | Full feature set, requires all tools |
+| **Development/testing** | `test_1.2_ipc_perf.sh` | Full IPC feature set |
+| **Development/testing** | `test_1.5_linux_rt_perf.sh` | Full real-time feature set |
 
 ## Quick Start for Embedded Devices
 
@@ -78,29 +122,64 @@ whoami
 command -v cyclictest && echo "✓ cyclictest available"
 command -v stress && echo "✓ stress available" || echo "⚠ stress not available"
 
-# Check for other tools (optional)
+# Check for IPC tools (optional)
+command -v pmqtest && echo "✓ pmqtest available" || echo "⚠ pmqtest not available"
 command -v pip_stress && echo "✓ pip_stress available" || echo "❌ pip_stress not available"
 ```
 
-### Step 2: Run Root-Optimized Test (Recommended for Embedded)
+### Step 2: Run IPC Performance Test (Recommended for Embedded)
+```bash
+# Make script executable
+chmod +x scripts/test_1.2_ipc_perf_embedded_root.sh
+
+# Run the IPC test as root
+sh scripts/test_1.2_ipc_perf_embedded_root.sh
+```
+
+### Step 3: Run Real-Time Performance Test
 ```bash
 # Make script executable
 chmod +x scripts/test_1.5_linux_rt_perf_embedded_root.sh
 
-# Run the test as root
+# Run the real-time test as root
 sh scripts/test_1.5_linux_rt_perf_embedded_root.sh
 ```
 
-### Step 3: View Results
+### Step 4: View Results
 ```bash
-# Extract and view results
+# Extract and view IPC results
+tar -xzf ipc_perf_embedded_root_*.tar.gz
+cat ipc_perf_embedded_root_*/results.log
+
+# Extract and view real-time results
 tar -xzf linux_rt_perf_embedded_root_*.tar.gz
 cat linux_rt_perf_embedded_root_*/results.log
 ```
 
 ## Docker Test Simulation
 
-For development and testing, you can simulate embedded device testing using Docker:
+### Embedded Simulation Environment
+For development and testing, you can simulate embedded device testing using Docker with the new embedded-optimized Dockerfile:
+
+```bash
+# Build the embedded simulation environment
+docker build -f docker/Dockerfile.dev-embedded -t robot-os-test-dev-embedded:latest .
+
+# Test IPC performance with embedded simulation
+docker run --rm -it --privileged --user root -v $(pwd):/workspace -w /workspace robot-os-test-dev-embedded:latest sh scripts/test_1.2_ipc_perf_embedded_root.sh
+
+# Test real-time performance with embedded simulation
+docker run --rm -it --privileged --user root -v $(pwd):/workspace -w /workspace robot-os-test-dev-embedded:latest sh scripts/test_1.5_linux_rt_perf_embedded_root.sh
+```
+
+### Key Features of Dockerfile.dev-embedded:
+- **rt-tests 1.0 from source**: Matches embedded Linux environment
+- **Version compatibility**: Tests work with both rt-tests 1.0 and 1.5+
+- **Minimal dependencies**: Optimized for embedded system simulation
+- **Root privileges**: No sudo required for testing
+
+### Standard Development Environment
+For general development testing with the standard environment:
 
 ```bash
 # Test cyclictest with root privileges in Docker

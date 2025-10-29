@@ -43,6 +43,65 @@ check_optional_tool pmqtest
 check_optional_tool pip_stress
 check_optional_tool timeout
 
+# Detect rt-tests version for pmqtest compatibility
+detect_rt_tests_version() {
+    if command -v pmqtest > /dev/null 2>&1; then
+        # Try to get version info from pmqtest
+        if pmqtest --help 2>&1 | grep -q "V 1.00"; then
+            echo "1.0"
+        elif pmqtest --help 2>&1 | grep -q "\-D"; then
+            echo "1.5+"
+        else
+            echo "1.0"  # Default to 1.0 if can't determine
+        fi
+    else
+        echo "not_found"
+    fi
+}
+
+# Get pmqtest command based on version
+get_pmqtest_command() {
+    local version=$1
+    case "$version" in
+        "1.5+")
+            echo "pmqtest -t 5 -p 99 -D 5"
+            ;;
+        "1.0")
+            echo "pmqtest -t 5 -p 99"
+            ;;
+        *)
+            echo ""
+            ;;
+    esac
+}
+
+# Shell-based timeout implementation
+shell_timeout() {
+    timeout_seconds=$1
+    shift
+    command="$*"
+    
+    # Start command in background
+    eval "$command" &
+    cmd_pid=$!
+    
+    # Start timeout counter
+    (
+        sleep "$timeout_seconds"
+        kill "$cmd_pid" 2>/dev/null && echo "⚠ Command timed out after ${timeout_seconds}s"
+    ) &
+    timeout_pid=$!
+    
+    # Wait for command to complete
+    wait "$cmd_pid" 2>/dev/null
+    cmd_status=$?
+    
+    # Clean up timeout process
+    kill "$timeout_pid" 2>/dev/null
+    
+    return $cmd_status
+}
+
 # Create timestamped output directory
 timestamp=$(date +%Y%m%d_%H%M%S)
 output_dir="ipc_perf_$timestamp"
@@ -122,10 +181,17 @@ if command -v pmqtest > /dev/null 2>&1; then
     echo "====================================="
     echo
     
+    # Detect rt-tests version and get appropriate pmqtest command
+    rt_version=$(detect_rt_tests_version)
+    pmqtest_cmd=$(get_pmqtest_command "$rt_version")
+    
+    echo "Detected rt-tests version: $rt_version"
+    echo "Using pmqtest command: $pmqtest_cmd"
+    
     # Test different message sizes
     for size in 64 128 256 512 1024; do
         echo "Testing message size: ${size}B"
-        pmqtest -t 5 -p 99 -D 5 > "$output_dir/message_queue_${size}B.log" 2>&1
+        shell_timeout 10 "$pmqtest_cmd" > "$output_dir/message_queue_${size}B.log" 2>&1
         if [ $? -eq 0 ]; then
             echo "✔ Message size ${size}B completed"
             # Extract timing information from pmqtest output (format: #1 -> #0, Min 3, Cur 3, Avg 5, Max 14)
