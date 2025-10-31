@@ -1,0 +1,143 @@
+# FastDDS Development Dockerfile for DDS Performance Testing
+# Based on dev-embedded with FastDDS 2.6.1 support
+# Optimized for build performance and image size
+
+# Multi-stage build for better optimization
+FROM robot-os-test-dev-embedded:latest AS builder
+
+USER root
+
+# Set environment variables to avoid interactive prompts
+ENV DEBIAN_FRONTEND=noninteractive
+ENV TZ=Asia/Hong_Kong
+
+# Install all FastDDS dependencies in a single layer for better caching
+RUN apt-get update && apt-get install -y \
+    cmake \
+    g++ \
+    git \
+    libssl-dev \
+    libasio-dev \
+    libtinyxml2-dev \
+    pkg-config \
+    swig \
+    libpython3-dev \
+    python3-dev \
+    python3-pip \
+    wget \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install colcon and vcstool via pip
+RUN pip3 install colcon-common-extensions vcstool
+
+# Create build directory
+WORKDIR /tmp
+
+# Clone and build FastDDS dependencies in optimized order
+RUN git clone https://github.com/eProsima/Fast-DDS.git && \
+    cd Fast-DDS && \
+    git checkout v2.6.1 && \
+    git submodule sync --recursive && \
+    git submodule update --init --recursive
+
+# Build all dependencies in parallel where possible
+# 1. foonathan_memory_vendor v1.2.1
+RUN git clone https://github.com/eProsima/foonathan_memory_vendor.git && \
+    cd foonathan_memory_vendor && \
+    git checkout v1.2.1 && \
+    mkdir build && cd build && \
+    cmake .. -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release && \
+    cmake --build . --target install -j$(nproc) && \
+    cd /tmp && rm -rf foonathan_memory_vendor
+
+# 2. Fast-CDR v1.0.24 (from thirdparty directory)
+RUN cd /tmp/Fast-DDS/thirdparty/fastcdr && \
+    mkdir build && cd build && \
+    cmake .. -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release && \
+    cmake --build . --target install -j$(nproc)
+
+# 3. Build FastDDS 2.6.1 with optimized flags
+RUN cd /tmp/Fast-DDS && \
+    mkdir build && cd build && \
+    cmake .. \
+        -DCMAKE_INSTALL_PREFIX=/usr/local \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DBUILD_SHARED_LIBS=ON \
+        -DCOMPILE_EXAMPLES=ON \
+        -DCMAKE_PREFIX_PATH=/usr/local \
+        -DSECURITY=ON \
+        -DNO_TLS=OFF \
+        -DCMAKE_CXX_FLAGS="-O3 -march=native" && \
+    cmake --build . --target install -j$(nproc)
+
+# 4. Build Fast-DDS Python bindings (optional) - using v1.1.0 for compatibility
+# If Python bindings fail, continue anyway since FastDDS is the main target
+RUN mkdir -p /tmp/fastdds_python_ws/src && \
+    cd /tmp/fastdds_python_ws/src && \
+    git clone https://github.com/eProsima/Fast-DDS-python.git && \
+    cd Fast-DDS-python && \
+    git checkout v1.1.0 && \
+    (colcon build --packages-up-to fastdds_python --parallel-workers $(nproc) && cp -r install/* /usr/local/ || echo "Python bindings build failed, continuing with FastDDS installation only")
+
+# Clean up build artifacts to reduce image size
+RUN rm -rf /tmp/Fast-DDS /tmp/fastdds_python_ws
+
+# Final stage - minimal runtime image
+FROM robot-os-test-dev-embedded:latest
+
+USER root
+
+# Copy only the built artifacts from builder stage
+COPY --from=builder /usr/local /usr/local
+
+# Install runtime dependencies only (no build tools)
+RUN apt-get update && apt-get install -y \
+    libssl-dev \
+    libasio-dev \
+    libtinyxml2-dev \
+    python3-pip \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set up environment variables for FastDDS
+ENV LD_LIBRARY_PATH=/usr/local/lib
+ENV PKG_CONFIG_PATH=/usr/local/lib/pkgconfig
+ENV CMAKE_PREFIX_PATH=/usr/local
+
+# Copy FastDDS test scripts (from project root context)
+COPY ../scripts/fastdds_health_check.py /app/
+COPY ../scripts/test_1.4_fastdds_perf.sh /app/scripts/
+
+# Set permissions for scripts
+RUN chmod +x /app/fastdds_health_check.py /app/scripts/test_1.4_fastdds_perf.sh
+
+# Create FastDDS verification script using printf to avoid HERE document issues
+RUN printf '#!/bin/bash\necho "=== FastDDS 2.6.1 Verification ===\n"\n\n# Check if FastDDS libraries are installed\necho "1. Checking FastDDS libraries..."\nldconfig -p | grep fastrtps && echo "✓ FastRTPS library found" || echo "✗ FastRTPS library not found"\n\n# Test FastDDS installation with pkg-config\necho "2. Testing pkg-config..."\npkg-config --exists fastrtps && echo "✓ FastDDS pkg-config working" || echo "✗ FastDDS pkg-config not working"\n\n# Test Python health check (only if Python bindings are available)\necho "3. Testing Python health check..."\nif python3 -c "import fastdds" 2>/dev/null; then\n    python3 fastdds_health_check.py && echo "✓ Python health check passed" || echo "✗ Python health check failed"\nelse\n    echo "⚠ Python bindings not available - skipping Python tests"\nfi\n\necho "=== Verification Complete ===\n"' > verify_fastdds.sh
+
+RUN chmod +x verify_fastdds.sh
+
+# Update bashrc with FastDDS environment
+RUN echo 'export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH' >> ~/.bashrc && \
+    echo 'export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH' >> ~/.bashrc && \
+    echo 'export CMAKE_PREFIX_PATH=/usr/local:$CMAKE_PREFIX_PATH' >> ~/.bashrc && \
+    echo 'alias fastdds-test="./verify_fastdds.sh"' >> ~/.bashrc && \
+    echo 'alias fastdds-health="python3 fastdds_health_check.py 2>/dev/null || echo \"Python bindings not available\""' >> ~/.bashrc && \
+    echo 'alias fastdds-perf="./scripts/test_1.4_fastdds_perf.sh"' >> ~/.bashrc
+
+# Create a comprehensive health check script using printf to avoid HERE document issues
+RUN printf '#!/bin/bash\necho "=== FastDDS Comprehensive Health Check ===\n"\n\n# Test library availability\necho "1. Library availability..."\nldconfig -p | grep -E "(fastrtps|fastcdr)" && echo "✓ Core libraries found" || echo "✗ Core libraries missing"\n\n# Test pkg-config\necho "2. pkg-config verification..."\npkg-config --exists fastrtps && echo "✓ FastDDS pkg-config working" || echo "✗ FastDDS pkg-config failed"\n\n# Test Python bindings (only if available)\necho "3. Python bindings..."\nif python3 -c "import fastdds" 2>/dev/null; then\n    python3 -c "import fastdds; print('\''✓ Python bindings imported successfully'\'')" && echo "✓ Python bindings working" || echo "✗ Python bindings failed"\nelse\n    echo "⚠ Python bindings not available - skipping"\nfi\n\n# Test basic DDS functionality (only if Python bindings are available)\necho "4. Basic DDS functionality..."\nif python3 -c "import fastdds" 2>/dev/null; then\n    python3 fastdds_health_check.py && echo "✓ Basic DDS functionality working" || echo "✗ Basic DDS functionality failed"\nelse\n    echo "⚠ Python bindings not available - skipping DDS functionality test"\nfi\n\necho "=== Health Check Complete ===\n"' > fastdds_health_check_comprehensive.sh
+
+RUN chmod +x fastdds_health_check_comprehensive.sh
+
+# Health check for FastDDS (fallback to basic check if Python bindings not available)
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD bash -c "if python3 -c 'import fastdds' 2>/dev/null; then python3 fastdds_health_check.py > /dev/null 2>&1; else ldconfig -p | grep -q fastrtps; fi" || exit 1
+
+# Default command (interactive shell)
+CMD ["/bin/bash"]
+
+# Labels for better image management
+LABEL maintainer="robot-os-test-team"
+LABEL version="2.6.1"
+LABEL description="FastDDS 2.6.1 development environment for DDS performance testing"
+LABEL fastdds.version="2.6.1"
+LABEL fastdds.dependencies="foonathan_memory_vendor-1.2.1, Fast-CDR-1.0.24"

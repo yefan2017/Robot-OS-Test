@@ -58,7 +58,21 @@ robot-os-test-dev   latest    622052159339   10 minutes ago   1.35GB
 - Script selection guide for different scenarios
 - Troubleshooting for embedded device constraints
 
-#### 4. [Issues and Refinement Plan](./issues-to-do.md)
+#### 4. [FastDDS Testing Guide](./fastdds-testing-guide.md)
+**Status:** ✅ **OPTIMIZED DOCKER BUILD**  
+**Created:** 2025-1-25 20:06:13  
+**Updated:** 2025-1-25 21:09:03
+
+**Summary:** Comprehensive FastDDS 2.6.1 performance testing with optimized Docker build and optional Python bindings.
+
+**Key Content:**
+- Multi-stage Docker build architecture
+- Optional Python bindings (v1.1.0) with graceful degradation
+- Build performance optimizations and parallel compilation
+- Enhanced verification system with adaptive health checks
+- Docker build refinement plan and future improvements
+
+#### 5. [Issues and Refinement Plan](./issues-to-do.md)
 **Status:** ✅ **ISSUES RESOLVED**  
 **Created:** 2025-01-24 11:06:17  
 **Updated:** 2025-01-24 11:35:37
