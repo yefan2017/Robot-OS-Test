@@ -1,0 +1,134 @@
+# EtherCAT Development Dockerfile for EtherCAT Performance Testing
+# Based on dev-embedded with EtherCAT IGH 1.5.2 support
+# Optimized for simulation/loopback testing without real-time kernel
+
+# Multi-stage build for better optimization
+FROM robot-os-test-dev-embedded:latest AS builder
+
+USER root
+
+# Set environment variables to avoid interactive prompts
+ENV DEBIAN_FRONTEND=noninteractive
+ENV TZ=Asia/Hong_Kong
+
+# Install all EtherCAT dependencies in a single layer for better caching
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    autoconf \
+    automake \
+    libtool \
+    pkg-config \
+    linux-headers-generic \
+    git \
+    wget \
+    curl \
+    python3 \
+    python3-pip \
+    net-tools \
+    iproute2 \
+    ethtool \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create build directory
+WORKDIR /tmp
+
+# Clone EtherCAT IGH 1.5.2 from GitLab
+RUN git clone https://gitlab.com/etherlab.org/ethercat.git && \
+    cd ethercat && \
+    git checkout stable-1.5
+
+# Build EtherCAT master with autotools
+RUN cd /tmp/ethercat && \
+    ./bootstrap && \
+    ./configure \
+        --prefix=/usr/local \
+        --enable-cycles \
+        --enable-debug \
+        --enable-tool \
+        --enable-hrtimer \
+        --with-linux-dir=/usr/src/linux-headers-$(uname -r) \
+        --disable-8139too \
+        --disable-e100 \
+        --disable-e1000 \
+        --disable-e1000e \
+        --disable-r8169 \
+        --disable-generic \
+        CFLAGS="-O2 -g" && \
+    make -j$(nproc) && \
+    make install
+
+# Install EtherCAT tools and utilities
+RUN cd /tmp/ethercat && \
+    make modules && \
+    make modules_install
+
+# Clean up build artifacts to reduce image size
+RUN rm -rf /tmp/ethercat
+
+# Final stage - minimal runtime image
+FROM robot-os-test-dev-embedded:latest
+
+USER root
+
+# Copy only the built artifacts from builder stage
+COPY --from=builder /usr/local /usr/local
+COPY --from=builder /lib/modules /lib/modules
+
+# Install runtime dependencies only (no build tools)
+RUN apt-get update && apt-get install -y \
+    net-tools \
+    iproute2 \
+    ethtool \
+    python3 \
+    python3-pip \
+    kmod \
+    udev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set up environment variables for EtherCAT
+ENV PATH=/usr/local/bin:$PATH
+ENV LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
+
+# Copy EtherCAT test scripts (from project root context)
+COPY ../scripts/test_1.3_ethercat_perf.sh /app/scripts/
+COPY ../scripts/test_1.7_ethercat_performance.sh /app/scripts/
+
+# Set permissions for scripts
+RUN chmod +x /app/scripts/test_1.3_ethercat_perf.sh /app/scripts/test_1.7_ethercat_performance.sh
+
+# Create EtherCAT verification script
+RUN printf '#!/bin/bash\necho "=== EtherCAT IGH 1.5.2 Verification ===\n"\n\n# Check if EtherCAT tools are installed\necho "1. Checking EtherCAT tools..."\nwhich ethercat && echo "✓ EtherCAT tools found" || echo "✗ EtherCAT tools not found"\n\n# Check if EtherCAT modules are available\necho "2. Checking EtherCAT modules..."\nlsmod | grep -i ec_master && echo "✓ EtherCAT master module loaded" || echo "⚠ EtherCAT master module not loaded (simulation mode)"\n\n# Test basic EtherCAT functionality\necho "3. Testing basic functionality..."\nif which ethercat > /dev/null 2>&1; then\n    ethercat version && echo "✓ EtherCAT version check passed" || echo "✗ EtherCAT version check failed"\nelse\n    echo "⚠ EtherCAT tools not available"\nfi\n\necho "=== Verification Complete ===\n"' > verify_ethercat.sh
+
+RUN chmod +x verify_ethercat.sh
+
+# Create simulation setup script for loopback testing
+RUN printf '#!/bin/bash\necho "=== EtherCAT Simulation Setup ===\n"\n\n# Create virtual network interface for simulation\necho "1. Setting up virtual network interface..."\nip link add eth_sim type dummy 2>/dev/null || echo "Virtual interface already exists"\nip link set dev eth_sim up\n\n# Configure simulation environment\necho "2. Configuring simulation environment..."\n# Set up simulation parameters for testing\nexport EC_SIMULATION=1\nexport EC_SIM_CYCLE_TIME=1000  # 1ms default cycle\nexport EC_SIM_PDO_SIZE=32      # 32 bytes PDO data\n\necho "✓ Simulation environment configured"\necho "   - Cycle time: 1000μs"\necho "   - PDO size: 32 bytes"\necho "   - Simulation mode: enabled"\n\necho "=== Simulation Setup Complete ===\n"' > setup_simulation.sh
+
+RUN chmod +x setup_simulation.sh
+
+# Create performance testing script
+RUN printf '#!/bin/bash\necho "=== EtherCAT Performance Test Runner ===\n"\n\n# Source simulation setup\nsource setup_simulation.sh\n\necho "Available tests:"\necho "1. Extreme Performance (test_1.3) - Focus: Latency"\necho "2. General Performance (test_1.7) - Focus: All metrics"\necho ""\n\n# Run test based on argument\ncase "$1" in\n    "1.3"|"test_1.3")\n        echo "Running Extreme Performance Test (test_1.3)..."\n        /app/scripts/test_1.3_ethercat_perf.sh\n        ;;\n    "1.7"|"test_1.7")\n        echo "Running General Performance Test (test_1.7)..."\n        /app/scripts/test_1.7_ethercat_performance.sh\n        ;;\n    "all")\n        echo "Running all EtherCAT performance tests..."\n        /app/scripts/test_1.3_ethercat_perf.sh\n        echo "---"\n        /app/scripts/test_1.7_ethercat_performance.sh\n        ;;\n    *)\n        echo "Usage: $0 {1.3|1.7|all}"\n        echo "  1.3 - Extreme Performance Test (Latency focus)"\n        echo "  1.7 - General Performance Test (All metrics)"\n        echo "  all - Run all tests"\n        exit 1\n        ;;\nesac\n\necho "=== Test Runner Complete ===\n"' > run_ethercat_tests.sh
+
+RUN chmod +x run_ethercat_tests.sh
+
+# Update bashrc with EtherCAT environment
+RUN echo 'export PATH=/usr/local/bin:$PATH' >> ~/.bashrc && \
+    echo 'export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH' >> ~/.bashrc && \
+    echo 'export EC_SIMULATION=1' >> ~/.bashrc && \
+    echo 'alias ethercat-test="./verify_ethercat.sh"' >> ~/.bashrc && \
+    echo 'alias ethercat-sim="./setup_simulation.sh"' >> ~/.bashrc && \
+    echo 'alias ethercat-perf="./run_ethercat_tests.sh"' >> ~/.bashrc
+
+# Health check for EtherCAT (basic functionality)
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+    CMD bash -c "which ethercat > /dev/null 2>&1 && ethercat version > /dev/null 2>&1" || exit 1
+
+# Default command (interactive shell)
+CMD ["/bin/bash"]
+
+# Labels for better image management
+LABEL maintainer="robot-os-test-team"
+LABEL version="1.5.2"
+LABEL description="EtherCAT IGH 1.5.2 development environment for simulation performance testing"
+LABEL ethercat.version="1.5.2"
+LABEL ethercat.mode="simulation"

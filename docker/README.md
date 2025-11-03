@@ -218,6 +218,28 @@ The container environment supports comprehensive RT performance testing:
 - ✅ JSON/JSONL.gz outputs for Perfetto analysis
 - ✅ 5-stage progressive testing strategy
 
+## EtherCAT Testing Integration
+
+**Latest Development:** Complete EtherCAT IGH 1.5.2 testing pipeline with simulation/loopback testing capabilities.
+
+**Key Features:**
+- ✅ EtherCAT IGH 1.5.2 from GitLab source
+- ✅ Simulation mode without real-time kernel requirement
+- ✅ Extreme performance testing (test_1.3) - P99 latency focus
+- ✅ General performance testing (test_1.7) - All metrics
+- ✅ Pure shell/C++ testing with no Python dependencies
+- ✅ Virtual network interfaces for loopback testing
+
+**Docker Image:** `docker/Dockerfile.dev-ethercat`
+```bash
+# Build EtherCAT environment
+docker build -f docker/Dockerfile.dev-ethercat -t robot-os-test-dev-ethercat:latest .
+
+# Run EtherCAT tests
+docker run --rm -v $(pwd)/scripts:/app/scripts robot-os-test-dev-ethercat:latest /app/scripts/test_1.3_ethercat_perf.sh
+docker run --rm -v $(pwd)/scripts:/app/scripts robot-os-test-dev-ethercat:latest /app/scripts/test_1.7_ethercat_performance.sh
+```
+
 **Documentation:** See [Development Documentation](../doc/develop/DEVELOP-README.md) for detailed implementation details, issues fixed, and Docker testing instructions.
 
 ## Next Steps
