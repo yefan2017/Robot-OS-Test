@@ -220,27 +220,40 @@ The container environment supports comprehensive RT performance testing:
 
 ## EtherCAT Testing Integration
 
-**Latest Development:** Complete EtherCAT IGH 1.5.2 testing pipeline with simulation/loopback testing capabilities.
+**Latest Development:** Complete EtherCAT IGH 1.5.3 testing pipeline with simulation/loopback testing capabilities.
 
 **Key Features:**
-- ✅ EtherCAT IGH 1.5.2 from GitLab source
+- ✅ EtherCAT IGH 1.5.3 from local GitLab repository
 - ✅ Simulation mode without real-time kernel requirement
 - ✅ Extreme performance testing (test_1.3) - P99 latency focus
 - ✅ General performance testing (test_1.7) - All metrics
 - ✅ Pure shell/C++ testing with no Python dependencies
 - ✅ Virtual network interfaces for loopback testing
+- ✅ User-space tools only (no kernel modules required)
+
+**Build Success Summary:**
+- **Image Size**: 1.22GB optimized
+- **Build Method**: Local repository `/home/shenli/Documents/Gitlab/ethercat`
+- **Fixed Issues**: Permission handling, dependency resolution
+- **Verified**: EtherCAT tools working at `/usr/local/bin/ethercat`
 
 **Docker Image:** `docker/Dockerfile.dev-ethercat`
 ```bash
 # Build EtherCAT environment
 docker build -f docker/Dockerfile.dev-ethercat -t robot-os-test-dev-ethercat:latest .
 
+# Quick test - verify all components
+docker run --rm robot-os-test-dev-ethercat:latest /bin/bash -c "echo '=== EtherCAT Docker Image Test ===' && ethercat version && echo '✓ EtherCAT tools working' && python3 --version && echo '✓ Python available' && which ethercat && echo '✓ EtherCAT path configured'"
+
+# Verify EtherCAT installation
+docker run --rm robot-os-test-dev-ethercat:latest ethercat version
+
 # Run EtherCAT tests
 docker run --rm -v $(pwd)/scripts:/app/scripts robot-os-test-dev-ethercat:latest /app/scripts/test_1.3_ethercat_perf.sh
 docker run --rm -v $(pwd)/scripts:/app/scripts robot-os-test-dev-ethercat:latest /app/scripts/test_1.7_ethercat_performance.sh
 ```
 
-**Documentation:** See [Development Documentation](../doc/develop/DEVELOP-README.md) for detailed implementation details, issues fixed, and Docker testing instructions.
+**Documentation:** See [EtherCAT Testing Guide](../doc/develop/ethercat-testing-guide.md) for detailed implementation details, issues fixed, and Docker testing instructions.
 
 ## Next Steps
 

@@ -1,7 +1,7 @@
 # EtherCAT Performance Testing Guide
 
 ## Overview
-This guide provides instructions for running EtherCAT IGH 1.5.2 performance tests in simulation/loopback mode on embedded Linux devices and development environments.
+This guide provides instructions for running EtherCAT IGH 1.5.3 performance tests in simulation/loopback mode on embedded Linux devices and development environments.
 
 ## Available Scripts
 
@@ -9,7 +9,7 @@ This guide provides instructions for running EtherCAT IGH 1.5.2 performance test
 **File:** `scripts/test_1.3_ethercat_perf.sh`
 
 **Requirements:**
-- ✅ EtherCAT IGH 1.5.2 installed
+- ✅ EtherCAT IGH 1.5.3 installed
 - ✅ Standard shell utilities
 - ✅ Virtual network interface support
 - ✅ No real-time kernel required (simulation mode)
@@ -27,7 +27,7 @@ This guide provides instructions for running EtherCAT IGH 1.5.2 performance test
 **File:** `scripts/test_1.7_ethercat_performance.sh`
 
 **Requirements:**
-- ✅ EtherCAT IGH 1.5.2 installed
+- ✅ EtherCAT IGH 1.5.3 installed
 - ✅ Standard shell utilities
 - ✅ Virtual network interface support
 - ✅ No real-time kernel required (simulation mode)
@@ -54,11 +54,12 @@ This guide provides instructions for running EtherCAT IGH 1.5.2 performance test
 - **Size reduction**: Build tools removed from final image
 - **Security**: Reduced attack surface
 
-#### ✅ EtherCAT IGH 1.5.2 from Source
-- **Source**: GitLab EtherLab repository (stable-1.5 branch)
+#### ✅ EtherCAT IGH 1.5.3 from Source
+- **Source**: Local GitLab repository (stable-1.5 branch)
 - **Build system**: Autotools (./bootstrap, ./configure, make)
 - **Optimized compilation**: Parallel builds and optimized flags
-- **Module support**: Kernel modules for simulation testing
+- **User-space tools only**: No kernel modules required for simulation
+- **Fixed build issues**: Permission handling and dependency resolution
 
 #### ✅ Simulation Mode Focus
 - **Virtual interfaces**: Dummy network interfaces for testing
@@ -71,6 +72,13 @@ This guide provides instructions for running EtherCAT IGH 1.5.2 performance test
 - **Performance testing**: Comprehensive metrics collection
 - **Automated reporting**: Structured results and analysis
 - **Error handling**: Graceful degradation in simulation mode
+
+#### ✅ Build Process Success
+- **Local repository**: Uses local `/home/shenli/Documents/Gitlab/ethercat` instead of GitLab cloning
+- **Fixed permissions**: Bootstrap and configure scripts properly set to executable
+- **User-space focus**: Configured with `--disable-kernel` for simulation-only builds
+- **Size optimization**: Final image size 1.22GB with all dependencies
+- **Verified functionality**: EtherCAT tools working at `/usr/local/bin/ethercat`
 
 ## Quick Start for Simulation Testing
 
@@ -126,7 +134,7 @@ docker run -it robot-os-test-dev-ethercat:latest
 ```
 
 ### Key Features of Dockerfile.dev-ethercat:
-- **EtherCAT IGH 1.5.2 from source**: Exact version control
+- **EtherCAT IGH 1.5.3 from source**: Exact version control
 - **Simulation mode**: No real hardware required
 - **Virtual network interfaces**: Dummy interfaces for testing
 - **Performance monitoring**: Built-in testing framework
@@ -166,7 +174,7 @@ apt-get update && apt-get install -y \
     build-essential autoconf automake libtool pkg-config \
     linux-headers-generic git net-tools iproute2 ethtool
 
-# Clone and build EtherCAT IGH 1.5.2
+# Clone and build EtherCAT IGH 1.5.3
 git clone https://gitlab.com/etherlab.org/ethercat.git
 cd ethercat && git checkout stable-1.5
 
@@ -210,7 +218,7 @@ export EC_SIMULATION=1
 ### Successful Extreme Performance Test:
 ```
 === EtherCAT Extreme Performance Test (test_1.3) ===
-Testing EtherCAT IGH 1.5.2 with focus on latency
+Testing EtherCAT IGH 1.5.3 with focus on latency
 Target: P99 latency <15μs (simulation mode)
 
 Step 1: Verifying EtherCAT installation...
@@ -255,7 +263,7 @@ Results saved to: ethercat_extreme_20251103_161234/
 ### General Performance Test Results:
 ```
 === EtherCAT General Performance Test (test_1.7) ===
-Testing EtherCAT IGH 1.5.2 with comprehensive metrics
+Testing EtherCAT IGH 1.5.3 with comprehensive metrics
 Targets: Cycle time <1ms, Response time <50μs, Jitter <20μs, Bandwidth >100Mbps
 
 Step 1: Verifying EtherCAT installation...

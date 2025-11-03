@@ -32,21 +32,21 @@ RUN apt-get update && apt-get install -y \
 # Create build directory
 WORKDIR /tmp
 
-# Clone EtherCAT IGH 1.5.2 from GitLab
-RUN git clone https://gitlab.com/etherlab.org/ethercat.git && \
-    cd ethercat && \
-    git checkout stable-1.5
+# Copy local EtherCAT repository
+COPY ethercat /tmp/ethercat
 
-# Build EtherCAT master with autotools
+# Set execute permissions for build scripts
+RUN chmod +x /tmp/ethercat/bootstrap /tmp/ethercat/configure
+
+# Build EtherCAT master with autotools (user-space tools only - no kernel modules)
 RUN cd /tmp/ethercat && \
     ./bootstrap && \
     ./configure \
         --prefix=/usr/local \
         --enable-cycles \
-        --enable-debug \
         --enable-tool \
         --enable-hrtimer \
-        --with-linux-dir=/usr/src/linux-headers-$(uname -r) \
+        --disable-kernel \
         --disable-8139too \
         --disable-e100 \
         --disable-e1000 \
@@ -57,10 +57,7 @@ RUN cd /tmp/ethercat && \
     make -j$(nproc) && \
     make install
 
-# Install EtherCAT tools and utilities
-RUN cd /tmp/ethercat && \
-    make modules && \
-    make modules_install
+# EtherCAT tools are already installed with make install
 
 # Clean up build artifacts to reduce image size
 RUN rm -rf /tmp/ethercat
